@@ -18,7 +18,6 @@ export const site = {
       "Software Engineer and Software Quality Assurance Specialist with hands-on experience building production-ready web platforms and enforcing end-to-end software reliability. Skilled in modern JavaScript and TypeScript frameworks like Next.js, React, and Node.js, alongside RESTful API development, database systems, and payment gateway integrations. Proven track record of single-handedly building live SaaS platforms and conducting rigorous manual, functional, and regression testing in agile team environments. \n\n",
   },
   contact: {
-    headline: "Got a problem to solve?",
     availability: "Based in Cavite, Philippines (GMT+8) · Response time < 24 hrs",
     socials: [
       {
@@ -38,9 +37,6 @@ export const site = {
         url: "https://www.facebook.com/zxcvb.4120",
       },
     ],
-    form: {
-      hint: "Sends straight to my inbox — n8n sends an automatic confirmation reply.",
-    },
   },
   github: {
     user: "majeranoL",

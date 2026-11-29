@@ -2,12 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { site } from "../lib/content";
 import { Reveal } from "./Reveal";
 
-const INITIAL_FORM = { name: "", email: "", subject: "", message: "" };
-const CONTACT_WEBHOOK_URL =
-  "https://majeranol.app.n8n.cloud/webhook/portfolio-contact";
-
-type SubmitStatus = "idle" | "sending" | "success" | "error";
-
 const SOCIAL_ICONS: Record<string, string> = {
   linkedin:
     "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z",
@@ -20,9 +14,7 @@ const SOCIAL_ICONS: Record<string, string> = {
 };
 
 export function Contact() {
-  const [form, setForm] = useState(INITIAL_FORM);
   const [copied, setCopied] = useState(false);
-  const [status, setStatus] = useState<SubmitStatus>("idle");
   const copyTimer = useRef<number | null>(null);
 
   useEffect(
@@ -54,46 +46,13 @@ export function Contact() {
     }
   };
 
-  const setField = (field: keyof typeof INITIAL_FORM) => (
-    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    if (status !== "sending") setStatus("idle");
-    setForm((prev) => ({ ...prev, [field]: event.target.value }));
-  };
-
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (status === "sending") return;
-    setStatus("sending");
-    try {
-      const response = await fetch(CONTACT_WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          subject: form.subject,
-          message: form.message,
-        }),
-      });
-      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
-      setStatus("success");
-      setForm(INITIAL_FORM);
-    } catch {
-      setStatus("error");
-    }
-  };
-
   return (
-    <section id="contact" className="section section-contact">
+    <section id="contact" className="section section-contact" aria-labelledby="contact-title">
       <div className="container">
         <Reveal>
-          <p className="section-label">04 / Contact</p>
+          <h2 id="contact-title" className="section-label">07 / Contact</h2>
         </Reveal>
         <Reveal delay={100}>
-          <h2 className="section-title glow contact-title">
-            {site.contact.headline}
-          </h2>
           <div className="contact-links">
             <a className="contact-email" href={`mailto:${site.email}`}>
               {site.email}
@@ -146,80 +105,6 @@ export function Contact() {
               {site.contact.availability}
             </span>
           </div>
-        </Reveal>
-        <Reveal delay={200}>
-          <form className="contact-form" onSubmit={handleSubmit}>
-            <div className="contact-field">
-              <label className="contact-label" htmlFor="contact-name">
-                Name
-              </label>
-              <input
-                id="contact-name"
-                type="text"
-                required
-                value={form.name}
-                onChange={setField("name")}
-              />
-            </div>
-            <div className="contact-field">
-              <label className="contact-label" htmlFor="contact-email">
-                Email
-              </label>
-              <input
-                id="contact-email"
-                type="email"
-                required
-                value={form.email}
-                onChange={setField("email")}
-              />
-            </div>
-            <div className="contact-field">
-              <label className="contact-label" htmlFor="contact-subject">
-                Subject
-              </label>
-              <input
-                id="contact-subject"
-                type="text"
-                required
-                value={form.subject}
-                onChange={setField("subject")}
-              />
-            </div>
-            <div className="contact-field">
-              <label className="contact-label" htmlFor="contact-message">
-                Message
-              </label>
-              <textarea
-                id="contact-message"
-                rows={5}
-                required
-                value={form.message}
-                onChange={setField("message")}
-              />
-            </div>
-            <button
-              className="contact-submit"
-              type="submit"
-              disabled={status === "sending"}
-            >
-              {status === "sending" ? "Sending…" : "Send Message"}
-            </button>
-            {status === "success" && (
-              <p className="contact-hint" role="status">
-                ✓ Thanks! Your message has been sent — you should receive a
-                confirmation email shortly.
-              </p>
-            )}
-            {status === "error" && (
-              <p className="contact-hint" role="alert">
-                Something went wrong. Please try again, or email me directly at{" "}
-                {site.email}.
-              </p>
-            )}
-            {status !== "success" && status !== "error" && (
-              <p className="contact-hint">{site.contact.form.hint}</p>
-            )}
-          </form>
         </Reveal>
       </div>
     </section>
