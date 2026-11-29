@@ -1259,14 +1259,8 @@
 /* ── Contact ───────────────────────────────────── */
 
 .section-contact {
-  padding: var(--space-5) 0 var(--space-4);
+  padding: var(--space-4) 0;
   text-align: center;
-}
-
-.contact-title {
-  max-width: 540px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .contact-links {
@@ -1368,7 +1362,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
 }
 
 .contact-copy-wrap {
@@ -1446,89 +1440,6 @@
   border-radius: 50%;
   background: var(--accent-strong);
   flex-shrink: 0;
-}
-
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  max-width: 480px;
-  margin: var(--space-4) auto 0;
-  text-align: left;
-}
-
-.contact-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.contact-label {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-.contact-field input,
-.contact-field textarea {
-  width: 100%;
-  padding: 0.65rem 0.75rem;
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  color: var(--text-primary);
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  transition:
-    border-color var(--transition),
-    box-shadow var(--transition);
-}
-
-.contact-field textarea {
-  resize: vertical;
-}
-
-.contact-field input:focus,
-.contact-field textarea:focus {
-  outline: none;
-  border-color: var(--border-strong);
-  box-shadow: 0 0 0 3px var(--accent-glow);
-}
-
-.contact-submit {
-  align-self: stretch;
-  padding: 0.7rem 1rem;
-  border: 1px solid var(--accent-strong);
-  border-radius: var(--radius);
-  color: var(--accent-strong);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  transition:
-    background-color var(--transition),
-    color var(--transition);
-}
-
-.contact-submit:hover {
-  background: var(--accent-strong);
-  color: var(--bg);
-}
-
-.contact-submit:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.contact-hint {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.04em;
-  color: var(--text-secondary);
-  text-align: center;
 }
 
 /* ── Footer ────────────────────────────────────── */
