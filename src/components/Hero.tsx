@@ -21,6 +21,12 @@ export function Hero() {
             <span className="hero-role">{site.role}</span>
           </h1>
         </Reveal>
+        <Reveal delay={150}>
+          <div className="hero-actions">
+            <a className="project-link" href="#projects">View my projects</a>
+            <a className="project-link" href="#stack">Explore my skills</a>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

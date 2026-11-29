@@ -15,7 +15,7 @@ export const site = {
   about: {
     headline: "I build products that live on the web and keep them reliable.",
     paragraph:
-      "Software Egnineer and Software Quality Assurance Specialist with hands-on experience building production-ready web platforms and enforcing end-to-end software reliability. Skilled in modern JavaScript and TypeScript frameworks like Next.js, React, and Node.js, alongside RESTful API development, database systems, and payment gateway integrations. Proven track record of single-handedly building live SaaS platforms and conducting rigorous manual, functional, and regression testing in agile team environments. \n\n",
+      "Software Engineer and Software Quality Assurance Specialist with hands-on experience building production-ready web platforms and enforcing end-to-end software reliability. Skilled in modern JavaScript and TypeScript frameworks like Next.js, React, and Node.js, alongside RESTful API development, database systems, and payment gateway integrations. Proven track record of single-handedly building live SaaS platforms and conducting rigorous manual, functional, and regression testing in agile team environments. \n\n",
   },
   contact: {
     headline: "Got a problem to solve?",
@@ -58,16 +58,16 @@ export const resume = {
 
 export const navLinks = [
   { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
-  { label: "Stack", href: "#stack" },
+  { label: "Skills", href: "#stack" },
+  { label: "Experience", href: "#experience" },
   { label: "GitHub", href: "#github" },
-  { label: "Road to AI", href: "#roadtoai" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
 export type ExperienceRole = {
   title: string;
+  technologies?: readonly string[];
   company: string;
   companyUrl?: string;
   period: string;
@@ -77,10 +77,16 @@ export type ExperienceRole = {
 export const experience: readonly ExperienceRole[] = [
   {
     title: "Software Developer",
+    technologies: ["Frappe Framework", "ERPNext"],
     company: "Xurpas Inc.",
     companyUrl: "https://xurpas.com",
     period: "Sep 2026 - Present",
-    points: [],
+    points: [
+      "Developed and customized an ERPNext application using the Frappe Framework, simplifying day-to-day workflows and making the application easier for users to navigate.",
+      "Investigated and fixed bugs in internal applications by reproducing issues, tracing their causes, and verifying the fixes in the affected workflows.",
+      "Wrote modular, reusable code for shared functionality to reduce duplication and make it easier to maintain the application and add features as requirements grow.",
+      "Applied my QA experience during development to test key workflows, catch defects early, and improve code reliability.",
+    ],
   },
   {
     title: "Software Quality Assurance",
@@ -262,6 +268,7 @@ export const stack: ReadonlyArray<{
         url: "https://frappeframework.com",
         logo: "https://cdn.jsdelivr.net/npm/simple-icons/icons/frappe.svg",
       },
+      { name: "ERPNext" },
       { name: "REST API Design & Integration" },
     ],
   },
