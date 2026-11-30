@@ -48,7 +48,7 @@ export const site = {
 } as const;
 
 export const resume = {
-  path: "/resume.pdf",
+  path: `${import.meta.env.BASE_URL}resume.pdf`,
   filename: "lian-majerano-resume.pdf",
 } as const;
 
@@ -323,7 +323,7 @@ export const stack: ReadonlyArray<{
       {
         name: "PayMongo",
         url: "https://www.paymongo.com",
-        logo: "/icons/paymongo.ico",
+        logo: `${import.meta.env.BASE_URL}icons/paymongo.ico`,
       },
       { name: "Role-Based Portals" },
     ],
