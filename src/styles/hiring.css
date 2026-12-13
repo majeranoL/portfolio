@@ -1,0 +1,181 @@
+.honors {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 24px 0;
+}
+.honors a {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+}
+.honors small,
+.hirePanel h4 {
+  font: 12px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.honors h3,
+.hirePanel h3 {
+  font-weight: 600;
+  line-height: 1.2;
+  font-family: inherit;
+  font-size: 21px;
+}
+.honors p,
+.hirePanel p {
+  font: normal 15px/1.55 var(--font-body);
+  color: color-mix(in srgb, var(--text-primary) 78%, var(--bg));
+  margin: 0 0 10px;
+}
+.honors span {
+  margin-top: auto;
+  display: flex;
+  gap: 6px;
+  font-size: 14px;
+}
+.honors a:hover,
+.hireBtn:hover {
+  border-color: var(--accent);
+}
+.hireBtn,
+.hirePanel .hireBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  font: 500 14px/1.25 var(--font-body);
+  color: var(--accent);
+}
+.hireRow,
+.hireDock,
+.hirePanel form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.hireDock {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 24;
+  margin: 0;
+  filter: drop-shadow(0 3px 10px #0002);
+}
+.hireDock > .hireBtn:first-child,
+.hirePanel button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bg);
+}
+.hirePanel {
+  width: min(740px, 94vw);
+  max-height: 88dvh;
+  overscroll-behavior: contain;
+  padding: 0;
+  text-align: left;
+  font: normal 15px/1.45 var(--font-body);
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.hirePanel header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--border-strong);
+}
+.hirePanel button {
+  float: none;
+  display: flex;
+}
+.hirePanel h4 {
+  margin: 22px 0 10px;
+}
+.hirePanel .hireRow {
+  column-gap: 12px;
+}
+.hireBody {
+  padding: 22px;
+}
+.hirePanel input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 10px;
+  background: var(--bg);
+  color: inherit;
+  font-size: 16px;
+}
+.hirePanel a:hover {
+  text-decoration: underline;
+}
+body:has(.hirePanel[open]) {
+  overflow: hidden;
+}
+#contact {
+  padding-bottom: 105px;
+}
+@media (max-width: 1000px) {
+  .honors {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .honors {
+    grid-template-columns: 1fr;
+  }
+  .hireBody {
+    padding: 16px;
+  }
+  .hirePanel .hireRow {
+    gap: 6px;
+  }
+  .hirePanel .hireBtn {
+    padding: 9px;
+  }
+}
+.aiTrack {
+  font: 850 clamp(17px, 1.55vw, 23px)/1.4 var(--font-display);
+  margin-top: 10px;
+  color: var(--accent);
+}
+.bar > .hireBtn {
+  white-space: nowrap;
+}
+@media (max-width: 1120px) {
+  .bar .desktop {
+    gap: 18px;
+    margin-right: 0;
+  }
+  .bar {
+    gap: 14px;
+  }
+}
+@media (max-width: 980px) {
+  .bar .desktop,
+  .bar .keys {
+    display: none;
+  }
+  .bar .mobile {
+    display: flex;
+  }
+}
+@media (max-width: 420px) {
+  .bar > .hireBtn {
+    font-size: 13px;
+    padding: 9px;
+  }
+}

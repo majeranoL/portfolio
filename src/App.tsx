@@ -1,38 +1,66 @@
+import { Recognition, Tools } from "./components/Hiring";
+import { MatrixText } from "./components/MatrixText";
+import { useScrollEffects } from "./hooks/useScrollEffects";
+import { Certifications } from "./components/Certifications";
 import { useTheme } from "./hooks/useTheme";
-import { useCursorGlow } from "./hooks/useCursorGlow";
-import { useSmoothScroll } from "./hooks/useSmoothScroll";
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
-import { About } from "./components/About";
-import { Experience } from "./components/Experience";
 import { Projects } from "./components/Projects";
+import { Experience } from "./components/Experience";
 import { Stack } from "./components/Stack";
+import { About } from "./components/About";
 import { GitHub } from "./components/GitHub";
-import { Education } from "./components/Education";
-import { Contact } from "./components/Contact";
-import { Footer } from "./components/Footer";
+import { site, resume } from "./lib/content";
+import { ArrowUpRight, ArrowUp } from "lucide-react";
+import "@fontsource-variable/geist/index.css";
+import "@fontsource-variable/doto/index.css";
 import "./styles/tokens.css";
 import "./styles/app.css";
-
+import "./styles/credentials.css";
+import "./styles/scroll.css";
+import "./styles/hiring.css";
 export default function App() {
-  const { theme, toggleTheme } = useTheme();
-  useCursorGlow();
-  useSmoothScroll();
-
+  const theme = useTheme();
+  useScrollEffects();
   return (
-    <div className="grain cursor-glow">
-      <Nav theme={theme} onToggleTheme={toggleTheme} />
+    <>
+      <Nav {...theme} />
       <main>
         <Hero />
-        <About />
         <Projects />
-        <Stack />
         <Experience />
+        <Stack />
+        <Recognition />
+        <Certifications />
+        <About />
         <GitHub />
-        <Education />
-        <Contact />
       </main>
-      <Footer />
-    </div>
+      <footer className="section container" id="contact">
+        <h2>
+          <MatrixText>Let’s build something together.</MatrixText>
+        </h2>
+        <p>
+          Based in the Philippines (UTC+8). Open to remote software engineering
+          roles and freelance projects.
+        </p>
+        <a className="email" href={"mailto:" + site.email}>
+          {site.email} <ArrowUpRight />
+        </a>
+        <Tools />
+        <div className="links">
+          {site.contact.socials.slice(0, 2).map((s) => (
+            <a key={s.label} href={s.url}>
+              {s.label}
+            </a>
+          ))}
+          <a href={resume.path} download>
+            Résumé
+          </a>
+          <a href="#top" aria-label="Back to top">
+            <ArrowUp />
+          </a>
+        </div>
+      </footer>
+    </>
   );
 }

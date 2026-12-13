@@ -1,71 +1,108 @@
-import { projects } from "../lib/content";
-import { Reveal } from "./Reveal";
-import { ProjectPreview } from "./ProjectPreview";
+import { MatrixText } from "./MatrixText";
+import { ArrowUpRight, ChevronDown, ArrowRight } from "lucide-react";
+import { projects, site } from "../lib/content";
+import { useEffect } from "react";
+import "../styles/evidence.css";
 
 export function Projects() {
+  useEffect(() => {
+    function reveal() {
+      const id = location.hash.slice(1);
+      if (!projects.some((p) => p.id === id)) return;
+      const el = document.getElementById(id);
+      if (el instanceof HTMLDetailsElement) {
+        el.open = true;
+        el.querySelector("summary")?.focus({ preventScroll: true });
+        el.scrollIntoView({ block: "start" });
+      }
+    }
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    return () => window.removeEventListener("hashchange", reveal);
+  }, []);
   return (
-    <section id="projects" className="section">
-      <div className="container">
-        <Reveal>
-          <p className="section-label">02 / Projects</p>
-        </Reveal>
-        <div className="projects-list">
-          {projects.map((project, index) => (
-            <Reveal key={project.name} delay={index * 100}>
-              <article className="project-row">
-                <div className="project-visual" aria-hidden="true">
-                  <span className="project-index">
-                    {"0"}
-                    {index + 1}
-                  </span>
-                  <ProjectPreview
-                    name={project.name}
-                    demoUrl={project.demo}
-                    index={index}
-                  />
-                </div>
-                <div className="project-copy">
-                  <div className="project-meta">
-                    <span className="project-role">{project.role}</span>
-                    <span className="project-year">{project.year}</span>
-                  </div>
-                  <h3 className="project-name">{project.name}</h3>
-                  <p className="project-desc">{project.description}</p>
-                  <ul className="project-highlights">
-                    {project.highlights.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                  <ul className="project-stack">
-                    {project.stack.map((item) => (
-                      <li key={item} className="badge">
-                        {item}
+    <section className="section container" id="projects">
+      <div className="row">
+        <h2>
+          <MatrixText>Selected work.</MatrixText>
+        </h2>
+        <a href={site.github.url}>
+          GitHub <ArrowUpRight />
+        </a>
+      </div>
+      <div className="grid">
+        {projects.map((p) => (
+          <article key={p.id}>
+            <a
+              className="cover"
+              href={p.demo}
+              aria-label={"Open " + p.name + " demo"}
+            >
+              <img
+                width="1280"
+                height="720"
+                src={p.preview}
+                alt={p.name + " public landing page"}
+              />
+            </a>
+            <small>
+              {p.role} · {p.year}
+            </small>
+            <h3>
+              <MatrixText>{p.name}</MatrixText>
+            </h3>
+            <p>{p.description}</p>
+            <div className="chips">
+              {p.stack.map((s) => (
+                <small key={s}>{s}</small>
+              ))}
+            </div>
+            <details id={p.id} className="study">
+              <summary aria-label={"The Problem — " + p.name}>
+                The Problem <ChevronDown />
+              </summary>
+              <div className="study-body">
+                <p>{p.problem}</p>
+                <strong>My contribution</strong>
+                <p>{p.contribution}</p>
+                <figure>
+                  <figcaption>System architecture</figcaption>
+                  <ol>
+                    {p.flow.map((node, i) => (
+                      <li key={node}>
+                        {i > 0 && <ArrowRight aria-hidden="true" />}
+                        <span>{node}</span>
                       </li>
                     ))}
-                  </ul>
-                  <div className="project-links">
-                    <a
-                      className="project-link"
-                      href={project.demo}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {"Live ->"}
-                    </a>
-                    <a
-                      className="project-link"
-                      href={project.href}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {"Repo ->"}
-                    </a>
-                  </div>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+                  </ol>
+                  <small>{p.branch}</small>
+                </figure>
+                <strong>Design decision</strong>
+                <p>{p.decision}</p>
+                <strong>
+                  {p.id === "community"
+                    ? "Confirming payments"
+                    : "Handling repeat reports"}
+                </strong>
+                <p>{p.challenge}</p>
+                <strong>Outcome</strong>
+                <p>{p.outcome}</p>
+              </div>
+            </details>
+            <div className="links">
+              <a href={p.demo}>
+                Live demo <ArrowUpRight />
+              </a>
+              {p.href ? (
+                <a href={p.href}>
+                  Source code <ArrowUpRight />
+                </a>
+              ) : (
+                <small>Private source code</small>
+              )}
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

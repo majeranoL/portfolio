@@ -1,32 +1,79 @@
-import { site } from "../lib/content";
-import { Reveal } from "./Reveal";
+import { MatrixText } from "./MatrixText";
+import { ArrowDown, Download, MapPin, ArrowUpRight } from "lucide-react";
+import { resume } from "../lib/content";
 
+// Offset contours form a single twisted loop.
+const contours = Array.from({ length: 108 }, (_, i) => {
+  const u = (i / 108) * Math.PI * 2;
+  const points = Array.from({ length: 241 }, (_, j) => {
+    const t = (j / 240) * Math.PI * 2;
+    const r = 150 + 61 * Math.cos(u + 2 * t) + 25 * Math.cos(3 * t + 0.7);
+    const x = r * Math.cos(t),
+      y =
+        r * Math.sin(t) * 0.69 +
+        74 * Math.sin(u + 2 * t) +
+        38 * Math.sin(3 * t);
+    return [x.toFixed(1), y.toFixed(1)].join(",");
+  });
+  return <polyline key={i} points={points.join(" ")} />;
+});
 export function Hero() {
   return (
-    <section id="top" className="hero">
-      <div className="hero-grid" aria-hidden="true" />
-      <div className="container hero-inner">
-        <Reveal>
-          <p className="hero-status">
-            <span className="hero-status-dot" />
-            <span>
-              {"$ dev_status: "}
-              {site.status}
-            </span>
-          </p>
-        </Reveal>
-        <Reveal delay={100}>
-          <h1 className="hero-title glow">
-            {site.name}
-            <span className="hero-role">{site.role}</span>
-          </h1>
-        </Reveal>
-        <Reveal delay={150}>
-          <div className="hero-actions">
-            <a className="project-link" href="#projects">View my projects</a>
-            <a className="project-link" href="#stack">Explore my skills</a>
-          </div>
-        </Reveal>
+    <section id="top" className="container hero">
+      <div className="intro">
+        <div className="status">
+          <i /> Open to software engineering roles
+        </div>
+        <h1>
+          <MatrixText>Lian Majerano.</MatrixText>
+        </h1>
+        <p className="role">
+          <MatrixText delay={90}>Software Engineer</MatrixText>
+        </p>
+        <div className="aiTrack">
+          <MatrixText>Aspiring AI Engineer</MatrixText>
+        </div>
+        <p className="summary">
+          I build ERPNext modules at Xurpas and draw on my QA background to test
+          the workflows I develop. I’m studying AI engineering by building tools
+          that retrieve information and answer questions from it.
+        </p>
+        <div className="actions">
+          <a className="primary" href="#projects">
+            Explore projects <ArrowDown />
+          </a>
+          <a href={resume.path} download={resume.filename}>
+            <Download /> Résumé
+          </a>
+          <a href="#contact">
+            Contact me <ArrowUpRight />
+          </a>
+        </div>
+        <small>
+          <MapPin /> Cavite, Philippines <b>·</b> Open to remote work
+        </small>
+      </div>
+      <div className="art">
+        <button
+          type="button"
+          className="burst-trigger"
+          aria-label="Scatter particles"
+          title="Click to scatter · Move away to restore"
+        />
+        <canvas aria-hidden="true" width="620" height="620" />
+        <svg aria-hidden="true" viewBox="-265 -265 530 530" fill="none">
+          <defs>
+            <linearGradient id="ink" x2="1" y2=".6">
+              <stop stopColor="#777777" />
+              <stop offset=".45" stopColor="#ffffff" />
+              <stop offset=".72" stopColor="#bbbbbb" />
+              <stop offset="1" stopColor="#666666" />
+            </linearGradient>
+          </defs>
+          <g transform="rotate(-28)" stroke="url(#ink)" strokeWidth=".85">
+            {contours}
+          </g>
+        </svg>
       </div>
     </section>
   );

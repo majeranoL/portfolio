@@ -10,10 +10,10 @@ const OUTPUT = path.join(
   "..",
   "src",
   "lib",
-  "github-contributions.json"
+  "github-contributions.json",
 );
 
-const CURRENT_YEAR = new Date().getFullYear();
+const CURRENT_YEAR = new Date().getUTCFullYear();
 
 function parseCells(html) {
   const tooltipCounts = new Map();
@@ -35,6 +35,8 @@ function parseCells(html) {
     const id = /\bid="([^"]+)"/.exec(attrs);
     const level = /data-level="([0-4])"/.exec(attrs);
     if (!date || !id || !level) continue;
+    if (Number(level[1]) && !tooltipCounts.get(id[1]))
+      throw new Error("Missing contribution count");
     days.push({
       date: date[1],
       count: tooltipCounts.get(id[1]) ?? 0,
@@ -44,45 +46,75 @@ function parseCells(html) {
   return days;
 }
 
-async function fetchYear(year) {
-  const url = `https://github.com/users/${USER}/contributions?from=${year}-01-01&to=${year}-12-31`;
-  const res = await fetch(url, {
-    headers: { "User-Agent": "Mozilla/5.0 (compatible; contributions-snapshot)" },
+async function read(url, json = false) {
+  const response = await fetch(url, {
+    headers: {
+      "User-Agent": "majeranoL-portfolio",
+      ...(json && process.env.GITHUB_TOKEN
+        ? { Authorization: "Bearer " + process.env.GITHUB_TOKEN }
+        : {}),
+    },
+    signal: AbortSignal.timeout(20000),
   });
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${year}`);
-  const html = await res.text();
-
-  const days = parseCells(html);
-  const total = days.reduce((sum, day) => sum + day.count, 0);
-  return { year, total, days: days.filter((day) => day.count > 0) };
+  if (!response.ok) throw new Error("GitHub HTTP " + response.status);
+  return json ? response.json() : response.text();
 }
-
+const generatedAt = new Date().toISOString();
 const byYear = {};
 const years = [];
-
-for (let year = CURRENT_YEAR; year >= MIN_YEAR; year -= 1) {
-  try {
-    const data = await fetchYear(year);
-    if (data.total > 0) {
-      byYear[String(year)] = { total: data.total, days: data.days };
-      years.push(year);
-    } else {
-      console.log(`skip ${year}: no contributions`);
-    }
-  } catch (error) {
-    console.error(`skip ${year}: ${error.message}`);
-  }
+for (let year = MIN_YEAR; year <= CURRENT_YEAR; year++) {
+  const html = await read(
+    "https://github.com/users/" +
+      USER +
+      "/contributions?from=" +
+      year +
+      "-01-01&to=" +
+      year +
+      "-12-31",
+  );
+  const cells = parseCells(html).filter((d) => d.date.startsWith(year + "-"));
+  if (cells.length < 365) throw new Error("Incomplete calendar " + year);
+  const days = cells
+    .filter((d) => d.count > 0 && d.date <= generatedAt.slice(0, 10))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  byYear[year] = { days, total: days.reduce((n, d) => n + d.count, 0) };
+  years.push(year);
 }
-
-years.sort();
-
+const repos = [];
+const languages = {};
+for (let page = 1; ; page++) {
+  const list = await read(
+    "https://api.github.com/users/" + USER + "/repos?per_page=100&page=" + page,
+    true,
+  );
+  for (const repo of list) {
+    if (repo.private || repo.visibility !== "public") continue;
+    repos.push({ name: repo.name, pushed: repo.pushed_at });
+    if (repo.fork) continue;
+    const bytes = await read(
+      "https://api.github.com/repos/" +
+        USER +
+        "/" +
+        encodeURIComponent(repo.name) +
+        "/languages",
+      true,
+    );
+    for (const [key, value] of Object.entries(bytes))
+      languages[key] = (languages[key] ?? 0) + value;
+  }
+  if (list.length < 100) break;
+}
+const recent = repos
+  .filter((r) => r.pushed)
+  .sort((a, b) => b.pushed.localeCompare(a.pushed))
+  .slice(0, 3);
 const snapshot = {
   user: USER,
-  generatedAt: new Date().toISOString(),
+  generatedAt,
   years,
   byYear,
+  publicRepos: repos.length,
+  languages,
+  recent,
 };
-
 writeFileSync(OUTPUT, JSON.stringify(snapshot, null, 2) + "\n");
-const rows = years.map((year) => `${year}: ${byYear[String(year)].total}`).join(", ");
-console.log(`wrote ${OUTPUT}\n${rows}`);
