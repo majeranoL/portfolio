@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { site, experience, projects, stack, resume } from "../lib/content";
+import { site, experience, projects, stack } from "../lib/content";
 
 type OutputLine = { text: string; accent?: boolean };
 
@@ -24,7 +24,10 @@ const buildOutput = (cmd: string): readonly OutputLine[] => {
         ...site.whoami.lines.map((line) => ({ text: `- ${line}` })),
       ];
     case "about":
-      return [{ text: site.about.headline }, { text: `  ${site.about.paragraph}` }];
+      return [
+        { text: site.about.headline },
+        { text: `  ${site.about.paragraph}` },
+      ];
     case "experience":
       return experience.map((role) => ({
         text: `• ${role.title} — ${role.company} (${role.period})`,
@@ -43,7 +46,9 @@ const buildOutput = (cmd: string): readonly OutputLine[] => {
       return [
         { text: `email: ${site.email}` },
         { text: `phone: ${site.phone}` },
-        { text: `socials: ${site.contact.socials.map((s) => s.label).join(", ")}` },
+        {
+          text: `socials: ${site.contact.socials.map((s) => s.label).join(", ")}`,
+        },
         { text: "→ jump to: #contact" },
       ];
     case "ls":
@@ -61,9 +66,9 @@ const buildOutput = (cmd: string): readonly OutputLine[] => {
         { text: `# ${site.name}`, accent: true },
         { text: site.role },
         { text: "  - BS Information Technology" },
-        { text: "  - SQA Specialist @ Xurpas Inc." },
+        { text: "  - Software Engineer @ Xurpas Inc." },
         { text: "  - Sole Developer @ CommunityOS" },
-        { text: `→ download: ${resume.path}` },
+        { text: "Use the Résumé link at the top of this page." },
       ];
     case "clear":
       return [{ text: "\u00A0" }];
@@ -98,10 +103,7 @@ export function Terminal() {
       setHistory([]);
       return;
     }
-    setHistory((prev) => [
-      ...prev,
-      { input: cmd, output: buildOutput(cmd) },
-    ]);
+    setHistory((prev) => [...prev, { input: cmd, output: buildOutput(cmd) }]);
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -121,7 +123,7 @@ export function Terminal() {
     const next = event.key === "ArrowUp" ? pastIndex + 1 : pastIndex - 1;
     const clamped = Math.max(-1, Math.min(next, past.length - 1));
     setPastIndex(clamped);
-    setValue(clamped === -1 ? "" : past[past.length - 1 - clamped] ?? "");
+    setValue(clamped === -1 ? "" : (past[past.length - 1 - clamped] ?? ""));
   };
 
   return (
@@ -134,7 +136,14 @@ export function Terminal() {
         aria-live="polite"
       >
         {history.map((entry, index) => (
-          <div key={index}>
+          <div
+            key={index}
+            className={
+              index === 0 && entry.input === "whoami"
+                ? "intro-command"
+                : undefined
+            }
+          >
             <p className="terminal-line">
               <span className="terminal-prompt">{"$"}</span>
               <span className="terminal-command">{entry.input}</span>

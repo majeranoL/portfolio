@@ -22,9 +22,7 @@ function getInitialTheme(): Theme {
   if (stored) {
     return stored;
   }
-  return window.matchMedia("(prefers-color-scheme: light)").matches
-    ? "light"
-    : "dark";
+  return "dark";
 }
 
 function getNextTheme(current: Theme): Theme {

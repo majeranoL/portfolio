@@ -1,158 +1,295 @@
-import { useState } from "react";
-import githubData from "../lib/github-contributions.json";
+import { useEffect, useMemo, useState, useRef } from "react";
+import { ArrowUpRight, Box, Grid2X2 } from "lucide-react";
+import { MatrixText } from "./MatrixText";
+import snapshot from "../lib/github-contributions.json";
 import { site } from "../lib/content";
-import { Reveal } from "./Reveal";
+import {
+  calendar,
+  streak,
+  latest,
+  stamp,
+  languageBytes,
+  bytes,
+} from "../lib/activity";
+import { City } from "./City";
+import "../styles/activity.css";
 
-type Day = { date: string; count: number; level: number };
-type YearMap = Record<string, { total: number; days: Day[] }>;
-type Tip = { x: number; y: number; label: string } | null;
-
-const byYear = githubData.byYear as YearMap;
-const years = githubData.years;
-const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
-const LEVELS = [0, 1, 2, 3, 4];
-
-function toIso(date: Date): string {
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${date.getFullYear()}-${month}-${day}`;
-}
-
-function formatDay(date: string): string {
-  return new Date(`${date}T00:00:00`).toLocaleDateString(undefined, {
-    month: "short",
-    day: "numeric",
-  });
-}
-
+const years = snapshot.years;
+const months = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+];
 export function GitHub() {
-  const [year, setYear] = useState(
-    years[years.length - 1] ?? new Date().getFullYear()
+  const [year, setYear] = useState(years[years.length - 1] ?? 2026);
+  const [city, setCity] = useState(false);
+  const [selected, select] = useState(-1);
+  const { total, days, longest } = useMemo(() => calendar(year), [year]);
+  const peak = days.reduce(
+    (best, d, i) => (d.count > (days[best]?.count ?? 0) ? i : best),
+    0,
   );
-  const [tip, setTip] = useState<Tip>(null);
-
-  const data = byYear[String(year)] ?? { total: 0, days: [] };
-  const dayMap = new Map(data.days.map((day) => [day.date, day]));
-
-  const jan1 = new Date(year, 0, 1);
-  const firstSunday = new Date(jan1);
-  firstSunday.setDate(jan1.getDate() - jan1.getDay());
-
-  const weeks: Date[] = [];
-  const cursor = new Date(firstSunday);
-  const lastDay = new Date(year, 11, 31);
-  while (cursor <= lastDay) {
-    weeks.push(new Date(cursor));
-    cursor.setDate(cursor.getDate() + 7);
+  const index = selected >= 0 ? selected : peak;
+  const day = days[index];
+  const grid = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = grid.current;
+    const scroll = el?.closest<HTMLElement>(".gh-grid-scroll");
+    if (!el || !scroll) return;
+    function center() {
+      const cell = el?.children[peak];
+      if (!cell || !scroll) return;
+      scroll.scrollLeft +=
+        cell.getBoundingClientRect().left -
+        scroll.getBoundingClientRect().left -
+        scroll.clientWidth / 2;
+    }
+    const observer = new ResizeObserver(center);
+    observer.observe(scroll);
+    return () => observer.disconnect();
+  }, [peak, city, year]);
+  const stats = [
+    [year + " contributions", total],
+    ["Current streak", streak()],
+    ["Longest in " + year, longest],
+    ["Public repositories", snapshot.publicRepos],
+  ] as const;
+  function navigate(next: number) {
+    const i = Math.max(0, Math.min(days.length - 1, next));
+    select(i);
+    const cell = grid.current?.children[i] as HTMLElement | undefined;
+    cell?.focus({ preventScroll: true });
+    cell?.scrollIntoView({
+      block: "nearest",
+      inline: "nearest",
+      behavior: "instant",
+    });
   }
-
   return (
-    <section id="github" className="section">
-      <div className="container">
-        <Reveal>
-          <p className="section-label">05 / GitHub</p>
-        </Reveal>
-        <Reveal delay={100}>
-          <div className="gh-header">
-            <p className="gh-total">{data.total.toLocaleString()}</p>
-            <p className="gh-total-label">contributions in {year}</p>
-            <a
-              className="gh-profile"
-              href={site.github.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              github.com/{site.github.user}
-            </a>
+    <section id="github" className="section container">
+      <div className="row">
+        <h2>
+          <MatrixText>GitHub activity.</MatrixText>
+        </h2>
+        <a href={site.github.url}>
+          @{site.github.user}
+          <ArrowUpRight />
+        </a>
+      </div>
+      <div className="stats">
+        {stats.map(([label, value], i) => (
+          <div key={label}>
+            <strong>
+              <MatrixText key={value} delay={i * 70}>
+                {String(value)}
+              </MatrixText>
+              {(i === 1 || i === 2) && (
+                <small> {value === 1 ? "day" : "days"}</small>
+              )}
+            </strong>
+            <small>{label}</small>
           </div>
-        </Reveal>
-        <Reveal delay={150}>
-          <ul className="gh-years">
+        ))}
+      </div>
+      <div className="activity-panel">
+        <div className="activity-toolbar">
+          <div>
             {years.map((y) => (
-              <li key={y}>
-                <button
-                  type="button"
-                  className={
-                    y === year ? "gh-year gh-year--active" : "gh-year"
-                  }
-                  onClick={() => setYear(y)}
-                >
-                  {y}
-                </button>
-              </li>
+              <button
+                key={y}
+                aria-pressed={year === y}
+                onClick={() => {
+                  setYear(y);
+                  select(-1);
+                }}
+              >
+                {y}
+              </button>
             ))}
-          </ul>
-        </Reveal>
-        <Reveal delay={200}>
+          </div>
+          <div>
+            <button aria-pressed={!city} onClick={() => setCity(false)}>
+              <Grid2X2 /> Heatmap
+            </button>
+            <button aria-pressed={city} onClick={() => setCity(true)}>
+              <Box /> 3D city
+            </button>
+          </div>
+        </div>
+        {city ? (
+          <City index={index} days={days} select={select} />
+        ) : (
           <div className="gh-grid-scroll">
-            <div className="gh-grid">
-              <div className="gh-weekdays" aria-hidden="true">
-                {WEEKDAYS.map((label) => (
-                  <span key={label} className="gh-weekday">
-                    {label}
+            <div className="calendar">
+              <div className="months">
+                {months.map((m, i) => (
+                  <span
+                    key={m}
+                    style={{
+                      gridColumn:
+                        1 +
+                        Math.floor(
+                          (Date.UTC(year, i, 1) - Date.UTC(year, 0, 1)) /
+                            604800000 +
+                            new Date(Date.UTC(year, 0, 1)).getUTCDay() / 7,
+                        ),
+                    }}
+                  >
+                    {m}
                   </span>
                 ))}
               </div>
+              <div className="weekdays">
+                <span>Mon</span>
+                <span>Wed</span>
+                <span>Fri</span>
+              </div>
               <div
                 className="gh-grid-inner"
-                role="img"
-                aria-label={`${data.total} contributions in ${year}`}
-                onMouseLeave={() => setTip(null)}
+                ref={grid}
+                onPointerLeave={() => grid.current?.classList.remove("lit")}
+                onPointerMove={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty(
+                    "--x",
+                    e.clientX - r.left + "px",
+                  );
+                  e.currentTarget.style.setProperty(
+                    "--y",
+                    e.clientY - r.top + "px",
+                  );
+                  e.currentTarget.classList.add("lit");
+                }}
+                onKeyDown={(e) => {
+                  const change = (
+                    {
+                      ArrowLeft: -7,
+                      ArrowRight: 7,
+                      ArrowUp: -1,
+                      ArrowDown: 1,
+                    } as Record<string, number>
+                  )[e.key];
+                  if (change) {
+                    e.preventDefault();
+                    navigate(index + change);
+                  }
+                }}
               >
-                {weeks.map((weekStart, weekIndex) =>
-                  WEEKDAYS.map((_, dayIndex) => {
-                    const date = new Date(weekStart);
-                    date.setDate(weekStart.getDate() + dayIndex);
-                    const iso = toIso(date);
-                    if (date.getFullYear() !== year) {
-                      return <span key={iso} className="gh-day gh-day--blank" />;
-                    }
-                    const day = dayMap.get(iso);
-                    const count = day?.count ?? 0;
-                    const level = day ? Math.min(day.level, 4) : 0;
-                    const label =
-                      count > 0
-                        ? `${count} contribution${count === 1 ? "" : "s"} · ${formatDay(iso)}`
-                        : `No contributions · ${formatDay(iso)}`;
-                    return (
-                      <span
-                        key={`${weekIndex}-${iso}`}
-                        className={`gh-day gh-day--${level}`}
-                        aria-label={label}
-                        onMouseEnter={(event) => {
-                          const rect =
-                            event.currentTarget.getBoundingClientRect();
-                          const x = Math.min(
-                            Math.max(rect.left + rect.width / 2, 90),
-                            window.innerWidth - 90
-                          );
-                          const y = Math.max(rect.top, 40);
-                          setTip({ x, y, label });
-                        }}
-                        onMouseLeave={() => setTip(null)}
-                      />
-                    );
-                  })
-                )}
+                {days.map((d, i) => {
+                  const label =
+                    stamp(d.date) +
+                    " · " +
+                    d.count +
+                    " contribution" +
+                    (d.count === 1 ? "" : "s");
+                  return (
+                    <button
+                      key={d.date}
+                      tabIndex={i === index ? 0 : -1}
+                      title={label}
+                      aria-label={label}
+                      className={"gh-day level" + d.level}
+                      data-selected={i === index}
+                      style={{
+                        gridColumn: d.week + 1,
+                        gridRow: d.row + 1,
+                        animationDelay: d.week * 14 + d.row * 6 + "ms",
+                      }}
+                      onFocus={() => select(i)}
+                      onPointerEnter={() => {
+                        if (!grid.current?.contains(document.activeElement))
+                          select(i);
+                      }}
+                      onClick={() => select(i)}
+                    />
+                  );
+                })}
               </div>
             </div>
           </div>
-        </Reveal>
-        <Reveal delay={250}>
-          <div className="gh-legend" aria-hidden="true">
-            <span>Less</span>
-            {LEVELS.map((level) => (
-              <span key={level} className={`gh-day gh-day--${level}`} />
-            ))}
-            <span>More</span>
-          </div>
-        </Reveal>
-      </div>
-      {tip && (
-        <div className="gh-tip" style={{ left: tip.x, top: tip.y }}>
-          {tip.label}
+        )}
+        <div className="readout">
+          <span>
+            {day && (
+              <>
+                {selected < 0 ? "Peak · " : ""}
+                {stamp(day.date)} ·{" "}
+                <b>
+                  {day.count} contribution{day.count === 1 ? "" : "s"}
+                </b>
+              </>
+            )}
+          </span>
+          {city ? (
+            <input
+              type="range"
+              aria-label="Inspect date"
+              min={0}
+              max={days.length - 1}
+              value={index}
+              onChange={(e) => select(+e.target.value)}
+            />
+          ) : (
+            <span className="legend">
+              Less
+              {[0, 1, 2, 3, 4].map((n) => (
+                <i key={n} className={"level" + n} />
+              ))}
+              More
+            </span>
+          )}
         </div>
-      )}
+      </div>
+      <div className="grid gh-extra">
+        <div>
+          <h3>
+            <MatrixText>Languages</MatrixText>
+          </h3>
+          <small>Code by bytes · Public repositories excluding forks</small>
+          <div className="lang-bar">
+            {languageBytes.map(([name, n], i) => (
+              <span
+                key={name}
+                title={name + " " + ((n * 100) / bytes).toFixed(2) + "%"}
+                style={{ flexGrow: n, opacity: 1 - i * 0.12 }}
+              />
+            ))}
+          </div>
+          <div className="lang-list">
+            {languageBytes.map(([name, n]) => (
+              <span key={name}>
+                {name} <b>{((100 * n) / bytes).toFixed(2)}%</b>
+              </span>
+            ))}
+          </div>
+        </div>
+        <div>
+          <h3>
+            <MatrixText>Latest pushes</MatrixText>
+          </h3>
+          <small>Last push per public repository</small>
+          {snapshot.recent.map((r) => (
+            <a key={r.name} href={site.github.url + "/" + r.name}>
+              {r.name}
+              <small>{stamp(r.pushed)}</small>
+              <ArrowUpRight />
+            </a>
+          ))}
+        </div>
+      </div>
+      <small>
+        Snapshot · {stamp(latest)} UTC · Current streak ends on the snapshot
+        date.
+      </small>
     </section>
   );
 }

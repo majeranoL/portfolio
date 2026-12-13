@@ -1,82 +1,78 @@
-import { useEffect, useState } from "react";
-import { site, navLinks, resume } from "../lib/content";
-import { ThemeToggle } from "./ThemeToggle";
-import { scrollToTarget } from "../hooks/useSmoothScroll";
+import { Recruiter } from "./Hiring";
+import { MatrixText } from "./MatrixText";
 import type { Origin } from "../hooks/useTheme";
-
-interface NavProps {
-  theme: "dark" | "light";
-  onToggleTheme: (origin: Origin) => void;
-}
-
-export function Nav({ theme, onToggleTheme }: NavProps) {
-  const [open, setOpen] = useState(false);
-
-  const close = () => setOpen(false);
-
+import { useEffect, useRef } from "react";
+import { Sun, Moon, Menu, X, Command } from "lucide-react";
+import { navLinks, resume } from "../lib/content";
+export function Nav({
+  theme,
+  toggleTheme,
+}: {
+  theme: string;
+  toggleTheme: (origin: Origin) => void;
+}) {
+  const menu = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
+    function shortcut(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (document.querySelector("dialog[open]")) return;
+        menu.current?.showModal();
+      }
+    }
+    window.addEventListener("keydown", shortcut);
+    return () => window.removeEventListener("keydown", shortcut);
+  }, []);
+  const links = navLinks.map(({ label, href }) => (
+    <a key={href} href={href} onClick={() => menu.current?.close()}>
+      {label}
+    </a>
+  ));
   return (
-    <header className="nav">
-      <div className="container nav-inner">
-        <a className="nav-logo" href="#top" onClick={(e) => {
-          if (scrollToTarget("#top")) e.preventDefault();
-        }}>
-          <span className="nav-logo-mark">{"//"}</span>
-          <span>{site.name}</span>
+    <nav>
+      <div className="container bar">
+        <a className="logo" href="#top" aria-label="Lian Majerano, home">
+          <MatrixText>LM.</MatrixText>
         </a>
+        <div className="desktop">{links.slice(0, -1)}</div>
         <button
-          type="button"
-          className={open ? "nav-burger nav-burger--open" : "nav-burger"}
-          aria-expanded={open}
-          aria-controls="nav-menu"
-          aria-label="Menu"
-          onClick={() => setOpen((prev) => !prev)}
+          className="keys"
+          aria-label="Open navigation shortcuts"
+          onClick={() => menu.current?.showModal()}
         >
-          <span />
-          <span />
-          <span />
+          <Command size={14} /> K
         </button>
-        <nav aria-label="Primary">
-          <ul
-            id="nav-menu"
-            className={open ? "nav-links nav-links--open" : "nav-links"}
-          >
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={(e) => {
-                    close();
-                    if (scrollToTarget(link.href)) e.preventDefault();
-                  }}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-            <li>
-              <a
-                className="nav-resume"
-                href={resume.path}
-                download={resume.filename}
-              >
-                {"↓ resume"}
-              </a>
-            </li>
-            <li>
-              <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-            </li>
-          </ul>
-        </nav>
+        <button
+          aria-label="Toggle theme"
+          onClick={(event) => {
+            const rect = event.currentTarget.getBoundingClientRect();
+            toggleTheme({
+              x: rect.left + rect.width / 2,
+              y: rect.top + rect.height / 2,
+            });
+          }}
+        >
+          {theme === "dark" ? <Sun /> : <Moon />}
+        </button>
+        <Recruiter />
+        <button
+          className="mobile"
+          aria-label="Menu"
+          onClick={() => menu.current?.showModal()}
+        >
+          <Menu />
+        </button>
+        <dialog ref={menu} aria-label="Quick navigation">
+          <button aria-label="Close" onClick={() => menu.current?.close()}>
+            <X />
+          </button>
+          <strong>Jump to</strong>
+          {links}
+          <a href={resume.path} download onClick={() => menu.current?.close()}>
+            Download résumé
+          </a>
+        </dialog>
       </div>
-    </header>
+    </nav>
   );
 }

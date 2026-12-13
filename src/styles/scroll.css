@@ -1,0 +1,181 @@
+.art canvas {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.lenis-smooth,
+  html.lenis-stopped {
+    scroll-behavior: auto;
+  }
+  nav {
+    transition: translate 0.24s ease;
+  }
+  nav.away:not(:focus-within):not(:hover):not(:has(dialog[open])) {
+    translate: 0 calc(-100% + 3px);
+  }
+  nav:after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--text-primary);
+    transform-origin: left;
+    transform: scaleX(var(--read, 0));
+  }
+  .art {
+    pointer-events: none;
+  }
+  .art:before {
+    background-position: 0 var(--offset, 0px);
+  }
+  .art svg {
+    animation: none;
+  }
+  .art.ready svg {
+    visibility: hidden;
+  }
+  .art.ready canvas {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  #projects article.arrived {
+    animation: slide-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  #projects article:nth-child(even) {
+    --side: 4%;
+    animation-delay: 0.07s;
+  }
+  @keyframes slide-in {
+    from {
+      opacity: 0.3;
+      translate: var(--side, -4%) 14px;
+    }
+  }
+  .experience-timeline {
+    position: relative;
+  }
+  .experience-timeline:after {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 0;
+    height: 100%;
+    width: 1px;
+    background: var(--text-primary);
+    box-shadow: 0 0 7px currentColor;
+    transform-origin: top;
+    transform: scaleY(var(--trace, 0));
+  }
+  .experience-item:before {
+    z-index: 1;
+    transition:
+      background 0.3s,
+      box-shadow 0.3s;
+  }
+  .experience-item.reached:before {
+    background: var(--text-primary);
+    box-shadow: 0 0 12px color-mix(in srgb, currentColor 45%, transparent);
+  }
+  .skills > div.arrived,
+  .education.arrived {
+    animation: rise 0.44s ease-out backwards;
+  }
+  .skills > div:nth-child(3n + 2).arrived {
+    animation-delay: 0.07s;
+  }
+  .skills > div:nth-child(3n).arrived {
+    animation-delay: 0.14s;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0.35;
+      translate: 0 14px;
+    }
+  }
+  .terminal.arrived .intro-command .terminal-command {
+    display: inline-block;
+    animation: type-in 0.54s steps(6) backwards;
+  }
+  .terminal.arrived .intro-command .terminal-line--out {
+    animation: rise 0.28s 0.55s backwards;
+  }
+  @keyframes type-in {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  #github.arrived .gh-day:not(.gh-day--blank) {
+    animation-name: pulse-cell;
+    animation-duration: 0.42s;
+    animation-timing-function: ease-out;
+  }
+  @keyframes pulse-cell {
+    40% {
+      background: var(--text-primary);
+      opacity: 0.85;
+      box-shadow: 0 0 5px #8887;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .credential:not(:focus-visible) {
+      animation: depth linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 48%;
+    }
+    @keyframes depth {
+      from {
+        scale: 0.96;
+      }
+      to {
+        scale: 1;
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .credential,
+  .verify,
+  .cover img {
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    overflow-x: clip;
+  }
+  .terminal:focus-within .intro-command * {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+.matrix-text {
+  display: inline-block;
+  max-width: 100%;
+  position: relative;
+}
+.matrix-text > [aria-hidden] {
+  display: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .matrix-text[data-decoding] > :first-child {
+    opacity: 0;
+  }
+  .matrix-text[data-decoding] > [aria-hidden] {
+    display: block;
+  }
+}
+.burst-trigger {display:none}
+@media(prefers-reduced-motion:no-preference){
+.art.ready .burst-trigger{display:block;position:absolute;inset:5%;border-radius:50%;pointer-events:auto;cursor:crosshair;z-index:1;touch-action:pan-y}
+.art.ready.bursting canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:15;pointer-events:none}
+}

@@ -1,22 +1,36 @@
-import { site } from "../lib/content";
-import { Reveal } from "./Reveal";
+import { MatrixText } from "./MatrixText";
+import { site, education } from "../lib/content";
 import { Terminal } from "./Terminal";
 
 export function About() {
+  const school = education[0];
   return (
-    <section id="about" className="section">
-      <div className="container">
-        <Reveal>
-          <p className="section-label">01 / About</p>
-        </Reveal>
-        <div className="about-grid">
-          <Reveal delay={100}>
-            <h2 className="section-title">{site.about.headline}</h2>
-            <p className="section-text">{site.about.paragraph}</p>
-          </Reveal>
-          <Reveal delay={200}>
-            <Terminal />
-          </Reveal>
+    <section className="section container" id="about">
+      <h2>
+        <MatrixText>About me.</MatrixText>
+      </h2>
+      <div className="grid">
+        <div>
+          <h3>
+            <MatrixText>{site.about.headline}</MatrixText>
+          </h3>
+          <p>{site.about.paragraph}</p>
+          <p>
+            I’m exploring how AI can help people sort through reports and decide
+            which ones need a closer look.
+          </p>
+        </div>
+        <div>
+          <Terminal />
+          <small>Type help to explore my portfolio.</small>
+        </div>
+      </div>
+      <div className="education">
+        <div>
+          <strong>
+            <MatrixText>{school.degree}</MatrixText>
+          </strong>
+          <p>{school.institution}</p>
         </div>
       </div>
     </section>

@@ -1,24 +1,21 @@
 export const site = {
   name: "Lian Karlo Majerano",
-  role: "Software Engineer & QA Specialist",
+  role: "Software Engineer",
   status: "available for work",
   email: "majeranolian@gmail.com",
   phone: "+63 976 088 3045",
   whoami: {
     name: "$ whoami",
-    lines: [
-      "Software Engineer",
-      "an SQA specialist",
-      "built CommunityOS",
-    ],
+    lines: ["Software Engineer", "Started in software QA", "Built CommunityOS"],
   },
   about: {
-    headline: "I build products that live on the web and keep them reliable.",
+    headline: "I started on the other side of the bug report.",
     paragraph:
-      "Software Engineer and Software Quality Assurance Specialist with hands-on experience building production-ready web platforms and enforcing end-to-end software reliability. Skilled in modern JavaScript and TypeScript frameworks like Next.js, React, and Node.js, alongside RESTful API development, database systems, and payment gateway integrations. Proven track record of single-handedly building live SaaS platforms and conducting rigorous manual, functional, and regression testing in agile team environments. \n\n",
+      "In QA, I learned to follow a problem from the first click to the point where a user gets stuck. Today I use that same approach when I build software at Xurpas. I trace how data moves, test the edge cases, and check the fix against the original workflow.",
   },
   contact: {
-    availability: "Based in Cavite, Philippines (GMT+8) · Response time < 24 hrs",
+    availability:
+      "Based in Cavite, Philippines (GMT+8) · Response time < 24 hrs",
     socials: [
       {
         label: "LinkedIn",
@@ -53,13 +50,17 @@ export const resume = {
 } as const;
 
 export const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#stack" },
-  { label: "Experience", href: "#experience" },
-  { label: "GitHub", href: "#github" },
-  { label: "Contact", href: "#contact" },
-] as const;
+  "Projects",
+  "Experience",
+  "Skills",
+  "Certifications",
+  "GitHub",
+  "About",
+  "Contact",
+].map((label) => ({
+  label,
+  href: label === "Skills" ? "#stack" : "#" + label.toLowerCase(),
+}));
 
 export type ExperienceRole = {
   title: string;
@@ -72,16 +73,15 @@ export type ExperienceRole = {
 
 export const experience: readonly ExperienceRole[] = [
   {
-    title: "Software Developer",
+    title: "Software Engineer",
     technologies: ["Frappe Framework", "ERPNext"],
     company: "Xurpas Inc.",
     companyUrl: "https://xurpas.com",
     period: "Sep 2026 - Present",
     points: [
-      "Developed and customized an ERPNext application using the Frappe Framework, simplifying day-to-day workflows and making the application easier for users to navigate.",
-      "Investigated and fixed bugs in internal applications by reproducing issues, tracing their causes, and verifying the fixes in the affected workflows.",
-      "Wrote modular, reusable code for shared functionality to reduce duplication and make it easier to maintain the application and add features as requirements grow.",
-      "Applied my QA experience during development to test key workflows, catch defects early, and improve code reliability.",
+      "Build reusable modules for internal ERPNext applications using the Frappe Framework.",
+      "Create DocTypes to define the fields and structure of business records, and write custom Frappe functions to implement workflow rules.",
+      "Reproduce reported bugs, trace their causes in the code, and test fixes across affected workflows.",
     ],
   },
   {
@@ -90,9 +90,9 @@ export const experience: readonly ExperienceRole[] = [
     companyUrl: "https://xurpas.com",
     period: "Apr 2026 - Sep 2026",
     points: [
-      "Execute comprehensive functional, integration, and end-to-end regression testing across web and mobile application releases using structured manual test suites.",
-      "Manage defect lifecycles in Jira by logging, prioritizing, and tracking software bugs while collaborating closely with engineering teams to shorten fix cycles.",
-      "Author standardized test cases, test plans, and technical acceptance documentation to enforce strict quality gates prior to production deployments.",
+      "Wrote test plans and test cases for web and mobile releases, covering individual features and end-to-end user workflows.",
+      "Performed functional and integration testing, documented defects, and worked with developers to track issues through resolution.",
+      "Retested fixes and ran regression tests to check that changes preserved existing functionality.",
     ],
   },
   {
@@ -101,10 +101,9 @@ export const experience: readonly ExperienceRole[] = [
     companyUrl: "https://xurpas.com",
     period: "Sep 2025 - Dec 2025",
     points: [
-      "Conducted rigorous web application testing for client platforms, including the MWSS website, validating system performance, cross-browser compatibility, and overall site reliability.",
-      "Streamlined issue reporting workflows by managing Jira defect tickets, facilitating seamless communication between QA leads and developers.",
-      "Produced clear technical documentation and structured manual test execution matrices for production-bound software builds.",
-      "Authored a comprehensive user manual and reference documentation for the MWSS system, translating complex workflows into clear step-by-step guides that empower end users and client stakeholders to navigate, understand, and operate the platform with confidence.",
+      "Created step-by-step user manuals for the MWSS system so participants could navigate the site and complete tasks during user testing.",
+      "Tested the MWSS website across browsers and documented where its behavior differed from what users expected.",
+      "Submitted bug tickets with steps to reproduce each issue and reported findings to the QA team.",
     ],
   },
   {
@@ -112,223 +111,74 @@ export const experience: readonly ExperienceRole[] = [
     company: "Byte Forward · Converge ICT Solutions",
     period: "Sep 2025",
     points: [
-      "One of ~10 teams at the Byte Forward Hackathon South Luzon leg, racing against a 24-hour clock to design, build, and pitch a working digital solution at Fynn Hotel, Bacoor, Cavite.",
-      "Tackled the Affordable Technology Integration for MSMEs challenge, scoping practical tech solutions that bring small businesses closer to digital adoption.",
-      "Delved deep into AI integration under real time pressure, applying emerging AI capabilities to a tangible business problem alongside student developers from across the region.",
-      "Expanded my network and perspective by collaborating with fellow developers and engaging with mentors and partners from Converge, PCCI, Rev21 Labs, and DTI.",
+      "Worked with a student team to design, build, and pitch a prototype in 24 hours. We explored how small businesses could adopt affordable AI tools.",
     ],
   },
 ];
 
 export const projects = [
   {
+    id: "community",
     name: "CommunityOS",
-    role: "Sole Developer / Full-Stack SaaS",
+    preview: import.meta.env.BASE_URL + "community.webp",
+    role: "Sole developer",
     year: "2026",
     description:
-      "A production SaaS management platform for Homeowners Associations, replacing fragmented spreadsheets and social channels.",
-    highlights: [
-      "Digitized complaint management, official announcements, and centralized vehicle/pet registries.",
-      "Integrated the PayMongo API to facilitate secure online dues payments and digital financial transaction processing.",
-    ],
-    stack: ["Next.js", "TypeScript", "Node.js", "PayMongo"],
+      "I built a portal where residents can pay dues and file complaints, and HOA officers can manage records and publish updates.",
+    problem:
+      "Residents need a way to handle their own dues and requests. Officers need a wider view of the community, including vehicle and pet registries.",
+    contribution:
+      "I built both sides of the portal, from the React screens to the NestJS API. I used Prisma to model community records in PostgreSQL and integrated PayMongo for dues payments.",
+    decision:
+      "Hiding an officer’s menu would still leave the underlying API accessible. I added permission checks on the server so the API checks what each user can do.",
+    challenge:
+      "A resident can close the payment page before returning to the portal. The backend checks the signature on PayMongo’s payment notifications so it can process a trusted update independently of the browser.",
+    outcome:
+      "Residents can start a dues payment online. Officers can manage community records and announcements through the same portal.",
+    flow: ["React portal", "NestJS API", "Prisma · PostgreSQL"],
+    branch: "PayMongo sends signed payment updates to the API.",
+    stack: ["React", "TypeScript", "NestJS", "PostgreSQL", "PayMongo"],
     href: "https://github.com/majeranoL/CommunityOS",
     demo: "https://community-os-red.vercel.app",
   },
   {
-    name: "Animal911",
-    role: "Full-Stack Developer",
+    id: "rescue",
+    name: "Animal 911",
+    preview: import.meta.env.BASE_URL + "animal911.webp",
+    role: "Full-stack developer · Team capstone",
     year: "2026",
     description:
-      "A multi-role animal rescue and adoption web platform with distinct UI portals for rescuers, shelters, and adopters.",
-    highlights: [
-      "Integrated AI functionality to streamline incoming rescue reports, automate emergency case triage, and intelligently match adopters with pets.",
-      "Built real-time notification alerts to dispatch immediate updates for urgent rescue operations.",
-    ],
-    stack: ["React", "Node.js", "AI Triage", "Real-time"],
-    href: "https://github.com/majeranoL/admin",
+      "I helped build an Android app and a shelter dashboard so people can report animals in distress and follow each rescue.",
+    problem:
+      "A rescue team needs a location and a clear description of the animal. The person who filed the report also needs to know whether someone has responded.",
+    contribution:
+      "I worked on the Android reporting flow and the web dashboard for shelters. Our team connected the two through Firebase so a report and its status could travel between them.",
+    decision:
+      "We paired photos and descriptions with location data in the same report. Shelter staff can review the details together, and reporters can follow status changes on their phones.",
+    challenge:
+      "Repeated submissions can make one incident look like several. I added a check that flags potential spam after three submissions from the same user. The flag signals a need for review.",
+    outcome:
+      "Our team connected reporting, rescue updates, and adoption requests in one system. Our paper, “Animal 911: A Smart Application for Animal Rescue,” was accepted at NiDS 2026.",
+    flow: ["Android · Java", "Firebase", "React dashboard"],
+    branch:
+      "Shelter status updates flow back to the reporter through Firebase.",
+    stack: ["Android", "Java", "Firebase", "React", "AI integration"],
+    href: null,
     demo: "https://admin-kappa-silk.vercel.app",
   },
 ] as const;
 
-export type StackItem = {
-  name: string;
-  url?: string;
-  logo?: string;
-};
-
-export const stack: ReadonlyArray<{
-  group: string;
-  items: ReadonlyArray<StackItem>;
-}> = [
-  {
-    group: "Languages",
-    items: [
-      {
-        name: "JavaScript (ES6+)",
-        url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-      },
-      {
-        name: "TypeScript",
-        url: "https://www.typescriptlang.org",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
-      },
-      {
-        name: "Python",
-        url: "https://www.python.org",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-      },
-      {
-        name: "Java",
-        url: "https://www.oracle.com/java/",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
-      },
-      {
-        name: "C",
-        url: "https://en.cppreference.com/w/c",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg",
-      },
-      {
-        name: "C++",
-        url: "https://en.cppreference.com/w/cpp",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg",
-      },
-      {
-        name: "PHP",
-        url: "https://www.php.net",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",
-      },
-      {
-        name: "HTML5",
-        url: "https://developer.mozilla.org/en-US/docs/Web/HTML",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
-      },
-      {
-        name: "CSS3",
-        url: "https://developer.mozilla.org/en-US/docs/Web/CSS",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
-      },
-    ],
-  },
-  {
-    group: "Frontend",
-    items: [
-      {
-        name: "React",
-        url: "https://react.dev",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-      },
-      {
-        name: "Next.js",
-        url: "https://nextjs.org",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
-      },
-      {
-        name: "Vue.js",
-        url: "https://vuejs.org",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg",
-      },
-      {
-        name: "Angular",
-        url: "https://angular.dev",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angular/angular-original.svg",
-      },
-      {
-        name: "Tailwind CSS",
-        url: "https://tailwindcss.com",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
-      },
-    ],
-  },
-  {
-    group: "Backend & API",
-    items: [
-      {
-        name: "Node.js",
-        url: "https://nodejs.org",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
-      },
-      {
-        name: "Express.js",
-        url: "https://expressjs.com",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
-      },
-      {
-        name: "CodeIgniter",
-        url: "https://codeigniter.com",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/codeigniter/codeigniter-plain.svg",
-      },
-      {
-        name: "Frappe",
-        url: "https://frappeframework.com",
-        logo: "https://cdn.jsdelivr.net/npm/simple-icons/icons/frappe.svg",
-      },
-      { name: "ERPNext" },
-      { name: "REST API Design & Integration" },
-    ],
-  },
-  {
-    group: "QA & Testing",
-    items: [
-      { name: "Manual Testing" },
-      { name: "Functional Testing" },
-      { name: "Integration Testing" },
-      { name: "Regression Testing" },
-      { name: "Test Case Authoring" },
-      { name: "Defect Tracking" },
-    ],
-  },
-  {
-    group: "Tools & Workflow",
-    items: [
-      {
-        name: "Jira",
-        url: "https://www.atlassian.com/software/jira",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg",
-      },
-      {
-        name: "Postman",
-        url: "https://www.postman.com",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg",
-      },
-      {
-        name: "Git",
-        url: "https://git-scm.com",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-      },
-      {
-        name: "GitHub",
-        url: "https://github.com",
-        logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
-      },
-    ],
-  },
-  {
-    group: "AI Automation",
-    items: [
-      {
-        name: "n8n",
-        url: "https://n8n.io",
-        logo: "https://cdn.jsdelivr.net/npm/simple-icons/icons/n8n.svg",
-      },
-      { name: "Workflow Automation" },
-      { name: "Webhooks" },
-      { name: "AI Integration" },
-    ],
-  },
-  {
-    group: "Specialized",
-    items: [
-      {
-        name: "PayMongo",
-        url: "https://www.paymongo.com",
-        logo: `${import.meta.env.BASE_URL}icons/paymongo.ico`,
-      },
-      { name: "Role-Based Portals" },
-    ],
-  },
-] as const;
+export const stack = [
+  ["Frontend", "React, Next.js, TypeScript, Tailwind CSS, Three.js"],
+  ["Backend", "Node.js, NestJS, Prisma, PostgreSQL, MySQL"],
+  ["Mobile", "Android, Java, Firebase, SQLite"],
+  ["Business systems", "Frappe, ERPNext, PayMongo, AI integration"],
+  ["Quality assurance", "Functional testing, Regression testing, Test cases"],
+  ["Developer tools", "Git, GitHub, Docker, Postman"],
+].map(([group = "", list = ""]) => ({
+  group,
+  items: list.split(", ").map((name) => ({ name })),
+}));
 
 export const education = [
   {
@@ -341,15 +191,31 @@ export const education = [
 
 export const certifications = [
   {
-    name: "IT Specialist - Java",
-    url: "https://www.credly.com/badges/71da8007-0000-4dd0-9368-57a133a001fd/public_url",
-    image:
-      "https://images.credly.com/images/2210b6fe-0eda-415a-8aba-6c1400566728/linkedin_thumb_ITS-Badges_Java_1200px.png",
+    name: "Claude Academy: Claude Code in action",
+    issuer: "Anthropic",
+    issued: "Dec 2026",
+    url: "https://academy.claude.com/verify/f0ff0e47dc50bc446f4c09a75629f32d",
+    image: undefined,
   },
   {
-    name: "IT Specialist - Database",
+    name: "Claude Academy: Claude Code 101",
+    issuer: "Anthropic",
+    issued: "Dec 2026",
+    url: "https://academy.claude.com/verify/76e9997c57652eaf93892af6bce73a72",
+    image: undefined,
+  },
+  {
+    name: "IT Specialist - Java",
+    issuer: "Certiport · Pearson VUE",
+    issued: "May 2025",
+    url: "https://www.credly.com/badges/71da8007-0000-4dd0-9368-57a133a001fd/public_url",
+    image: import.meta.env.BASE_URL + "java-badge.png",
+  },
+  {
+    name: "IT Specialist - Databases",
+    issuer: "Certiport · Pearson VUE",
+    issued: "May 2024",
     url: "https://www.credly.com/badges/b51478ca-63e9-49fc-860b-8e757baae983/public_url",
-    image:
-      "https://images.credly.com/images/49a492cd-5f72-4c9d-aafa-06649e4853fb/linkedin_thumb_MicrosoftTeams-image__5_.png",
+    image: import.meta.env.BASE_URL + "database-badge.png",
   },
 ] as const;

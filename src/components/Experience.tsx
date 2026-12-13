@@ -1,3 +1,4 @@
+import { MatrixText } from "./MatrixText";
 import { experience, type ExperienceRole } from "../lib/content";
 import { Reveal } from "./Reveal";
 
@@ -11,10 +12,16 @@ for (const role of experience) {
 
 export function Experience() {
   return (
-    <section id="experience" className="section" aria-labelledby="experience-title">
+    <section
+      id="experience"
+      className="section"
+      aria-labelledby="experience-title"
+    >
       <div className="container">
         <Reveal>
-          <h2 id="experience-title" className="section-label">04 / Experience</h2>
+          <h2 id="experience-title" className="heading">
+            <MatrixText>Experience</MatrixText>
+          </h2>
         </Reveal>
         <div className="experience-list">
           {Array.from(employers.values(), (roles, index) => {
@@ -30,22 +37,32 @@ export function Experience() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        {company}
+                        <MatrixText>{company}</MatrixText>
                       </a>
-                    ) : company}
+                    ) : (
+                      <MatrixText>{company}</MatrixText>
+                    )}
                   </h3>
                   <ol className="experience-timeline">
                     {roles.map((role) => (
                       <li key={role.title} className="experience-item">
                         <header className="experience-head">
-                          <h4 className="experience-title">{role.title}</h4>
-                          <span className="experience-period">{role.period}</span>
+                          <h4 className="experience-title">
+                            <MatrixText>{role.title}</MatrixText>
+                          </h4>
+                          <span className="experience-period">
+                            {role.period}
+                          </span>
                         </header>
                         {role.technologies && (
-                          <p className="experience-technologies">{role.technologies.join(" · ")}</p>
+                          <p className="experience-technologies">
+                            {role.technologies.join(" · ")}
+                          </p>
                         )}
                         <ul className="experience-points">
-                          {role.points.map((point) => <li key={point}>{point}</li>)}
+                          {role.points.map((point) => (
+                            <li key={point}>{point}</li>
+                          ))}
                         </ul>
                       </li>
                     ))}

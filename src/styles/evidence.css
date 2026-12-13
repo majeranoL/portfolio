@@ -1,0 +1,193 @@
+.hero .actions {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hero .actions a {
+  padding: 12px 16px;
+}
+#projects article > h3 {
+  margin-top: 6px;
+}
+.study {
+  scroll-margin-top: 20px;
+}
+.study-body {
+  padding: 10px 0 4px;
+}
+.study-body strong {
+  display: block;
+  margin-top: 22px;
+  font-weight: 600;
+}
+.study-body strong:first-child {
+  margin: 0;
+}
+.study-body p {
+  margin-top: 5px;
+  font-size: 15px;
+}
+.study figure {
+  margin: 22px 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 18px;
+}
+.study figcaption,
+#examples > small {
+  font: 12px var(--font-mono);
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.study ol,
+.study li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.study ol {
+  margin: 16px 0;
+  list-style: none;
+}
+.study li {
+  flex: 1;
+  font-size: 13px;
+  text-align: center;
+}
+.study li span {
+  padding: 9px 4px;
+  border-radius: 7px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  flex: 1;
+}
+.study li svg {
+  flex: none;
+  transform: none;
+  color: var(--text-secondary);
+}
+.skill-intro,
+#examples p {
+  color: var(--text-secondary);
+  margin: 12px 0 0;
+}
+.filters,
+.skill-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filters {
+  margin: 22px 0 28px;
+}
+.filters button,
+.skill-choices button {
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  padding: 8px 13px;
+  font-size: 14px;
+}
+.skill-choices {
+  margin-top: 13px;
+}
+.skill-choices button {
+  padding: 6px 10px;
+  font-size: 13px;
+  background: var(--surface);
+}
+#stack button:hover {
+  border-color: var(--text-primary);
+}
+#stack button[aria-pressed="true"] {
+  color: var(--bg);
+  background: var(--text-primary);
+}
+.skill-layout {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  align-items: start;
+  gap: 36px;
+}
+.skill-layout .skills {
+  margin: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#examples {
+  position: sticky;
+  top: 96px;
+  border: 1px solid var(--border-strong);
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--surface);
+}
+#examples h3 {
+  margin-top: 10px;
+  font-size: 30px;
+}
+#examples > div {
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  padding-top: 16px;
+}
+#examples a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+#examples a:hover {
+  text-decoration: underline;
+}
+#examples p {
+  font-size: 15px;
+  line-height: 1.55;
+  margin-top: 5px;
+}
+@media (max-width: 1000px) {
+  .hero .actions a {
+    font-size: 14px;
+    padding: 10px;
+  }
+  .study ol,
+  .study li {
+    flex-direction: column;
+  }
+  .study li,
+  .study li span {
+    width: 100%;
+  }
+  .study li svg {
+    transform: rotate(90deg);
+  }
+  .skill-layout {
+    gap: 20px;
+    grid-template-columns: 1.35fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .hero .actions a {
+    padding: 10px 9px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .skill-layout {
+    grid-template-columns: 1fr;
+  }
+  .skill-layout .skills {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  #examples {
+    grid-row: 1;
+    top: 0;
+    position: static;
+    padding: 18px;
+  }
+  .filters button {
+    padding: 8px 10px;
+  }
+  .study li {
+    max-width: 300px;
+  }
+}
