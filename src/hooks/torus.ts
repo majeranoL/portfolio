@@ -1,3 +1,4 @@
+import { torusSound } from "./torusSound";
 import {
   BufferGeometry,
   Float32BufferAttribute,
@@ -125,7 +126,22 @@ export function mountTorus(art: HTMLElement) {
   const cloud = new Points(geometry, material);
   cloud.frustumCulled = false;
   scene.add(cloud);
-  const trigger = art.querySelector("button")!;
+  const trigger = art.querySelector<HTMLButtonElement>(".burst-trigger")!;
+  const sound = torusSound(
+    art.querySelector<HTMLButtonElement>(".torus-sound")!,
+  );
+  const nearby = (x: number, y: number) =>
+    Math.hypot(
+      uniforms.origin.value.x - x,
+      uniforms.origin.value.y - (innerHeight - y),
+    ) <= 32;
+  function state(open: boolean) {
+    expanding = open;
+    trigger.setAttribute(
+      "aria-label",
+      open ? "Rebuild torus" : "Scatter particles",
+    );
+  }
   let full = false,
     expanding = false,
     started = 0,
@@ -134,7 +150,8 @@ export function mountTorus(art: HTMLElement) {
   let timeout = 0;
   function release() {
     if (!expanding) return;
-    expanding = false;
+    state(false);
+    sound.play(true);
     released = performance.now();
     releaseLevel = uniforms.burst.value;
     clearTimeout(timeout);
@@ -144,21 +161,20 @@ export function mountTorus(art: HTMLElement) {
     const x = e.detail ? e.clientX : r.left + r.width * 0.5;
     const y = e.detail ? e.clientY : r.top + r.height * 0.5;
     clearTimeout(timeout);
+    if (expanding && nearby(x, y)) {
+      release();
+      return;
+    }
+    sound.play(false);
     uniforms.origin.value.set(x, innerHeight - y);
     started = performance.now();
-    expanding = true;
+    state(true);
     setFull(true);
     if (!e.detail || matchMedia("(pointer:coarse)").matches)
       timeout = window.setTimeout(release, 1150);
   }
   function distance(e: PointerEvent) {
-    if (
-      expanding &&
-      e.pointerType !== "touch" &&
-      uniforms.origin.value.distanceTo(
-        new Vector2(e.clientX, innerHeight - e.clientY),
-      ) > 32
-    )
+    if (expanding && e.pointerType !== "touch" && !nearby(e.clientX, e.clientY))
       release();
   }
   function setFull(next: boolean) {
@@ -170,7 +186,7 @@ export function mountTorus(art: HTMLElement) {
   function stopBurst() {
     if (!full) return;
     clearTimeout(timeout);
-    expanding = false;
+    state(false);
     releaseLevel = 0;
     uniforms.burst.value = 0;
     setFull(false);
@@ -321,7 +337,9 @@ export function mountTorus(art: HTMLElement) {
     },
     dispose() {
       events.abort();
+      sound.dispose();
       stopBurst();
+      state(false);
       lost();
       observer.disconnect();
       sizing.disconnect();

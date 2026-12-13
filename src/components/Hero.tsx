@@ -34,16 +34,17 @@ export function Hero() {
           <MatrixText>Aspiring AI Engineer</MatrixText>
         </div>
         <p className="summary">
-          I build ERPNext modules at Xurpas and draw on my QA background to test
-          the workflows I develop. I’m studying AI engineering by building tools
-          that retrieve information and answer questions from it.
+          I build ERPNext modules and custom software for web and mobile. My QA
+          background helps me spot edge cases and test how people use what I
+          build. I’m studying AI engineering by building tools that answer
+          questions from documents.
         </p>
         <div className="actions">
           <a className="primary" href="#projects">
             Explore projects <ArrowDown />
           </a>
           <a href={resume.path} download={resume.filename}>
-            <Download /> Résumé
+            <Download /> Resume
           </a>
           <a href="#contact">
             Contact me <ArrowUpRight />
@@ -58,8 +59,16 @@ export function Hero() {
           type="button"
           className="burst-trigger"
           aria-label="Scatter particles"
-          title="Click to scatter · Move away to restore"
+          title="Click to scatter · Click again or move away to restore"
         />
+        <button
+          type="button"
+          className="torus-sound"
+          aria-label="Torus sound"
+          aria-pressed="true"
+        >
+          Sound on
+        </button>
         <canvas aria-hidden="true" width="620" height="620" />
         <svg aria-hidden="true" viewBox="-265 -265 530 530" fill="none">
           <defs>

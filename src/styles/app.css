@@ -691,3 +691,15 @@ h3,
   text-transform: none;
   line-height: 1.25;
 }
+.logo {position:relative;display:grid;place-items:center;width:48px;height:48px;flex:none;color:var(--accent)}
+.orbital {width:100%;overflow:visible}
+.orbit-ring {transform-origin:32px 32px;transform:rotate(-30deg)}
+.orbital-dust i {position:absolute;top:calc(50% - 1px);left:calc(50% - 1px);width:2px;height:2px;background:currentColor;opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+.logo:is(:hover,:focus-visible) .orbit-ring{animation:orbital-turn 1.15s cubic-bezier(.45,0,.22,1)}
+@keyframes orbital-turn {
+  0% {transform:rotate(-30deg) rotateX(0)}
+  50% {transform:rotate(-5deg) rotateX(180deg)}
+  100% {transform:rotate(-30deg) rotateX(360deg)}
+}}
+@media(max-width:720px){.logo{width:40px;height:44px}}

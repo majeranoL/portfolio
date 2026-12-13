@@ -68,7 +68,7 @@ const buildOutput = (cmd: string): readonly OutputLine[] => {
         { text: "  - BS Information Technology" },
         { text: "  - Software Engineer @ Xurpas Inc." },
         { text: "  - Sole Developer @ CommunityOS" },
-        { text: "Use the Résumé link at the top of this page." },
+        { text: "Use the Resume link at the top of this page." },
       ];
     case "clear":
       return [{ text: "\u00A0" }];

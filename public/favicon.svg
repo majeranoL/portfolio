@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#050505"/><path d="M10 17v30h14M30 47V17l10 16 10-16v30" stroke="white" fill="none" stroke-width="5"/><circle cx="58" cy="45" r="3" fill="#ffffff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<style>svg{color:#fff;--tile:#090909}@media(prefers-color-scheme:light){svg{color:#090909;--tile:#f4f3f0}}</style>
+<rect width="64" height="64" rx="14" fill="var(--tile)"/>
+<g transform="rotate(-30 32 32)" fill="none" stroke="currentColor" stroke-width="3.6">
+<path d="M4 32a28 10 0 0 1 56 0"/>
+<circle cx="57" cy="27.5" r="4" fill="currentColor" stroke="none"/>
+</g>
+<path fill="currentColor" d="M20 12h12v30h16l-4 10H20Z"/>
+<g transform="rotate(-30 32 32)" fill="none">
+<path d="M4 32a28 10 0 0 0 56 0" stroke="var(--tile)" stroke-width="8"/>
+<path d="M4 32a28 10 0 0 0 56 0" stroke="currentColor" stroke-width="3.6"/>
+</g>
+</svg>
