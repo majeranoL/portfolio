@@ -179,3 +179,12 @@
 .art.ready .burst-trigger{display:block;position:absolute;inset:5%;border-radius:50%;pointer-events:auto;cursor:crosshair;z-index:1;touch-action:pan-y}
 .art.ready.bursting canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:15;pointer-events:none}
 }
+.torus-sound {display:none}
+.art.ready .torus-sound {
+  display:inline-flex;pointer-events:auto;align-items:center;gap:8px;position:absolute;right:0;bottom:8px;
+  z-index:16;background:var(--surface);border:1px solid var(--border-strong);
+  border-radius:24px;padding:10px 14px;font:12px var(--font-mono);color:var(--accent);
+}
+.torus-sound::before {content:"";width:14px;height:14px;background:linear-gradient(currentColor 0 0) left center/2px 6px no-repeat,linear-gradient(currentColor 0 0) 4px center/2px 14px no-repeat,linear-gradient(currentColor 0 0) 8px center/2px 10px no-repeat,linear-gradient(currentColor 0 0) right center/2px 5px no-repeat}
+.torus-sound[aria-pressed=false]::before{height:2px;opacity:.7}
+.art.ready .torus-sound:hover {border-color:var(--accent)}

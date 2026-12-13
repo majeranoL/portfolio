@@ -22,8 +22,8 @@ const honors = [
     "Research",
     "NiDS 2026",
     "Our paper on Animal 911 was accepted at NiDS 2026.",
-    "Read about Animal 911",
-    "#rescue",
+    "View the published book",
+    "https://link.springer.com/book/9783032492876#about-this-book",
   ],
   [
     "Award",
@@ -43,8 +43,8 @@ const honors = [
     "Hackathon",
     "Byte Forward",
     "In 24 hours, our team built and pitched a prototype exploring affordable AI for small businesses.",
-    "View experience",
-    "#experience",
+    "View the hackathon page",
+    "https://www.facebook.com/p/Byte-Forward-Hackathon-61576244888531/",
   ],
 ];
 export function Recognition() {
@@ -55,7 +55,12 @@ export function Recognition() {
       </h2>
       <div className="honors">
         {honors.map(([tag, name, body, label, href], i) => (
-          <a href={href} key={name}>
+          <a
+            href={href}
+            key={name}
+            target={href?.startsWith("https:") ? "_blank" : undefined}
+            rel="noopener noreferrer"
+          >
             <small>
               0{i + 1} / {tag}
             </small>
@@ -129,7 +134,7 @@ export function Recruiter() {
       <p>Aspiring AI Engineer · Philippines · UTC+8 · Open to remote roles</p>
       <div className="hireRow">
         <a href={resume.path} download={resume.filename}>
-          Download résumé ↓
+          Download Resume ↓
         </a>
         <a href={"mailto:" + site.email}>{site.email}</a>
         <a href={site.contact.socials[0].url}>LinkedIn ↗</a>
@@ -162,7 +167,15 @@ export function Recruiter() {
       <h4>Education & recognition</h4>
       <p>
         BS Information Technology · St. Dominic College of Asia · Dean’s Lister
-        · Best Capstone Project · NiDS 2026 paper acceptance
+        · Best Capstone Project ·{" "}
+        <a
+          style={{ display: "inline", padding: 0 }}
+          href="https://link.springer.com/book/9783032492876#about-this-book"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          NiDS 2026 ↗
+        </a>
       </p>
       <div className="hireRow">
         <a href="#certifications">Certifications ↗</a>
@@ -438,10 +451,10 @@ export function Tools() {
           <span aria-live="polite">{status}</span>
         </button>
         <Panel
-          title="Résumé preview"
+          title="Resume preview"
           label={
             <>
-              <FileText size={16} /> Preview résumé
+              <FileText size={16} /> Preview Resume
             </>
           }
         >
@@ -450,7 +463,7 @@ export function Tools() {
           </a>
           <img
             src={import.meta.env.BASE_URL + "resume-preview.webp"}
-            alt="Lian Majerano’s résumé. Download the text PDF above."
+            alt="Lian Majerano’s Resume. Download the text PDF above."
           />
         </Panel>
         <a

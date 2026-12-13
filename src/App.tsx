@@ -54,7 +54,7 @@ export default function App() {
             </a>
           ))}
           <a href={resume.path} download>
-            Résumé
+            Resume
           </a>
           <a href="#top" aria-label="Back to top">
             <ArrowUp />
