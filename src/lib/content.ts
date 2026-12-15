@@ -1,3 +1,6 @@
+import communityPreview from "../assets/community.webp";
+import animalPreview from "../assets/animal911.webp";
+
 export const site = {
   name: "Lian Karlo Majerano",
   role: "Software Engineer",
@@ -120,7 +123,7 @@ export const projects = [
   {
     id: "community",
     name: "CommunityOS",
-    preview: import.meta.env.BASE_URL + "community.webp",
+    preview: communityPreview,
     role: "Sole developer",
     year: "2026",
     description:
@@ -144,7 +147,7 @@ export const projects = [
   {
     id: "rescue",
     name: "Animal 911",
-    preview: import.meta.env.BASE_URL + "animal911.webp",
+    preview: animalPreview,
     role: "Full-stack developer · Team capstone",
     year: "2026",
     description:
