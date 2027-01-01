@@ -268,7 +268,7 @@ const evidence = [
     name: "AI engineering",
     terms:
       "aspiring learning studying ai engineering goals portfolio assistant retrieval rag",
-    text: "I’m studying AI engineering. This assistant retrieves relevant passages from my portfolio and links to the original sections. When an on-device language model is available, it can summarize those passages.",
+    text: "I’m studying AI engineering and building Cornerdesk, where AI agents plan, build and check code. This assistant retrieves relevant passages from my portfolio and links to the original sections. When an on-device language model is available, it can summarize those passages.",
     id: "top",
   },
 ];
@@ -276,11 +276,12 @@ const words = (s: string) =>
   new Set(
     (s.toLowerCase().match(/[a-z0-9]+/g) ?? []).filter(
       (w) =>
-        !/^(what|where|how|do|does|did|you|your|lian|are|is|about|tell|me|the|a|to|i|have|he|his|can|has|for|in|any|of|and|on|at|with|an|work|done|was|it|this|that|my|from|who|why)$/.test(
+        !/^(what|where|how|do|does|did|you|your|lian|are|is|about|tell|me|the|a|to|i|have|he|his|can|has|for|in|any|of|and|on|at|with|an|work|done|was|it|this|that|my|from|who|why|use|used|using)$/.test(
           w,
         ),
     ),
   );
+const names = evidence.map((d) => words(d.name));
 const index = evidence.map((d) => words(d.name + " " + d.terms + " " + d.text));
 function retrieve(q: string) {
   const tokens = [...words(q)];
@@ -292,7 +293,10 @@ function retrieve(q: string) {
       i,
       score:
         tokens.reduce(
-          (sum, t, k) => sum + (set.has(t) ? (weights[k] ?? 0) : 0),
+          (sum, t, k) =>
+            sum +
+            // A match in the title counts twice.
+            (weights[k] ?? 0) * (Number(set.has(t)) + Number(names[i]?.has(t))),
           0,
         ) /
         (1 + set.size / 90),

@@ -532,7 +532,7 @@ summary {
 details[open] {
   padding-bottom: 20px;
 }
-details[open] svg {
+details[open] summary svg {
   transform: rotate(180deg);
 }
 .links {
