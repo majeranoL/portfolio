@@ -35,7 +35,11 @@ const buildOutput = (cmd: string): readonly OutputLine[] => {
     case "projects":
       return projects.flatMap((project) => [
         { text: `• ${project.name} (${project.year}) — ${project.role}` },
-        { text: `  demo: ${project.demo}` },
+        {
+          text: project.demo
+            ? `  demo: ${project.demo}`
+            : `  source: ${project.href}`,
+        },
       ]);
     case "stack":
       return stack.flatMap((group) => [

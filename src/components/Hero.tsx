@@ -1,6 +1,6 @@
 import { MatrixText } from "./MatrixText";
 import { ArrowDown, Download, MapPin, ArrowUpRight } from "lucide-react";
-import { resume } from "../lib/content";
+import { facts, resume } from "../lib/content";
 
 // Offset contours form a single twisted loop.
 const contours = Array.from({ length: 108 }, (_, i) => {
@@ -54,6 +54,14 @@ export function Hero() {
           <MapPin /> Cavite, Philippines <b>·</b> Open to remote work
         </small>
       </div>
+      <dl className="facts">
+        {facts.map(([value, label]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
       <div className="art">
         <button
           type="button"

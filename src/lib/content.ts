@@ -1,5 +1,6 @@
 import communityPreview from "../assets/community.webp";
 import animalPreview from "../assets/animal911.webp";
+import cornerdeskPreview from "../assets/cornerdesk.webp";
 
 export const site = {
   name: "Lian Karlo Majerano",
@@ -47,6 +48,12 @@ export const site = {
   },
 } as const;
 
+export const facts = [
+  ["2", "homeowners associations use CommunityOS"],
+  ["50+", "custom ERPNext DocTypes across 5+ modules"],
+  ["100+", "test cases executed in QA"],
+] as const;
+
 export const resume = {
   path: `${import.meta.env.BASE_URL}resume.pdf`,
   filename: "lian-majerano-resume.pdf",
@@ -82,7 +89,7 @@ export const experience: readonly ExperienceRole[] = [
     companyUrl: "https://xurpas.com",
     period: "Sep 2026 - Present",
     points: [
-      "Build reusable modules for internal ERPNext applications using the Frappe Framework.",
+      "Built 5+ modules and 50+ custom DocTypes in ERPNext with the Frappe Framework, mostly for insurance, plus HR and accounting.",
       "Create DocTypes to define the fields and structure of business records, and write custom Frappe functions to implement workflow rules.",
       "Reproduce reported bugs, trace their causes in the code, and test fixes across affected workflows.",
     ],
@@ -93,7 +100,7 @@ export const experience: readonly ExperienceRole[] = [
     companyUrl: "https://xurpas.com",
     period: "Apr 2026 - Sep 2026",
     points: [
-      "Wrote test plans and test cases for web and mobile releases, covering individual features and end-to-end user workflows.",
+      "Wrote test plans and executed 100+ test cases on web and mobile releases, covering individual features and end-to-end user workflows.",
       "Performed functional and integration testing, documented defects, and worked with developers to track issues through resolution.",
       "Retested fixes and ran regression tests to check that changes preserved existing functionality.",
     ],
@@ -124,16 +131,18 @@ export const projects = [
     id: "community",
     name: "CommunityOS",
     preview: communityPreview,
+    previewAlt: "CommunityOS public landing page",
     role: "Sole developer",
     year: "2026",
     description:
-      "I built a portal where residents can pay dues and file complaints, and HOA officers can manage records and publish updates.",
+      "I built a portal that 2 homeowners associations use. Residents can pay dues and file complaints, and HOA officers can manage records and publish updates.",
     problem:
       "Residents need a way to handle their own dues and requests. Officers need a wider view of the community, including vehicle and pet registries.",
     contribution:
       "I built both sides of the portal, from the React screens to the NestJS API. I used Prisma to model community records in PostgreSQL and integrated PayMongo for dues payments.",
     decision:
       "Hiding an officer’s menu would still leave the underlying API accessible. I added permission checks on the server so the API checks what each user can do.",
+    challengeTitle: "Confirming payments",
     challenge:
       "A resident can close the payment page before returning to the portal. The backend checks the signature on PayMongo’s payment notifications so it can process a trusted update independently of the browser.",
     outcome:
@@ -145,9 +154,37 @@ export const projects = [
     demo: "https://community-os-red.vercel.app",
   },
   {
+    id: "cornerdesk",
+    name: "Cornerdesk",
+    preview: cornerdeskPreview,
+    previewAlt:
+      "Cornerdesk’s 3D office, with AI agents at their desks around a shared memory",
+    role: "Open-source project · In development",
+    year: "2026",
+    description:
+      "I’m building a desktop app where a team of AI agents plans, builds and checks code while you watch them work in a 3D office.",
+    problem:
+      "Using more than one AI coding tool means copying plans and review comments from one window to another, and explaining the same decisions again.",
+    contribution:
+      "I’m building the Electron app and the TypeScript engine that runs Claude Code and Codex. The agents share project notes, so what one learns carries into the next task.",
+    decision:
+      "An agent’s change shouldn’t reach your code before you see it. In a Git project, each change is built on its own branch in a separate worktree. By default, nothing is merged until you press Keep.",
+    challengeTitle: "Handing work between agents",
+    challenge:
+      "An agent can reach its usage limit partway through a task. Every step saves a structured summary that is checked against a schema, so another agent can continue from it. If none is available, the run pauses and can be resumed.",
+    outcome:
+      "Version 0.2 is still in development and has no release yet, but you can run it from the source code. Automated tests cover each change on Windows and Linux, using stand-in AIs.",
+    flow: ["Electron app", "Node.js engine", "Claude Code · Codex"],
+    branch: "Each step’s summary goes to the next agent first.",
+    stack: ["TypeScript", "Electron", "Node.js", "Claude Code", "Codex"],
+    href: "https://github.com/majeranoL/Cornerdesk",
+    demo: null,
+  },
+  {
     id: "rescue",
     name: "Animal 911",
     preview: animalPreview,
+    previewAlt: "Animal 911 public landing page",
     role: "Full-stack developer · Team capstone",
     year: "2026",
     description:
@@ -158,6 +195,7 @@ export const projects = [
       "I worked on the Android reporting flow and the web dashboard for shelters. Our team connected the two through Firebase so a report and its status could travel between them.",
     decision:
       "We paired photos and descriptions with location data in the same report. Shelter staff can review the details together, and reporters can follow status changes on their phones.",
+    challengeTitle: "Handling repeat reports",
     challenge:
       "Repeated submissions can make one incident look like several. I added a check that flags potential spam after three submissions from the same user. The flag signals a need for review.",
     outcome:

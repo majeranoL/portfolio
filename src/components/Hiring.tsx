@@ -188,19 +188,19 @@ const topics: [string, string, string, string][] = [
   [
     "Experience",
     "experience career employment company xurpas engineer frappe erpnext current job work",
-    "I started in software QA at Xurpas. Today I build ERPNext modules, create DocTypes, write custom Frappe functions and test bug fixes.",
+    "I started in software QA at Xurpas. I have since built 5+ ERPNext modules with 50+ custom DocTypes. I also write custom Frappe functions and test bug fixes.",
     "experience",
   ],
   [
     "QA",
     "qa testing tests regression internship intern mwss manual manuals quality bugs",
-    "I wrote MWSS user manuals, documented defects and submitted bug tickets. In QA I retested fixes and ran regression tests.",
+    "I wrote MWSS user manuals, documented defects and submitted bug tickets. In QA I executed 100+ test cases, retested fixes and ran regression tests.",
     "experience",
   ],
   [
     "Projects",
     "project projects portfolio build built apps",
-    "I built CommunityOS for homeowners and officers. I also worked on Animal 911 with my capstone team.",
+    "I built CommunityOS, which 2 homeowners associations use. I’m building Cornerdesk, an open-source app where AI agents plan, build and check code. I also worked on Animal 911 with my capstone team.",
     "projects",
   ],
   [
@@ -211,9 +211,9 @@ const topics: [string, string, string, string][] = [
   ],
   [
     "AI work",
-    "ai artificial intelligence animal911 animal rescue spam duplicate reports chatbot",
-    "Animal 911 includes a guidance chatbot. Its repeat-report check flags potential spam for review after three submissions from the same user. That threshold is a rule.",
-    "rescue",
+    "ai artificial intelligence animal911 animal rescue spam duplicate reports chatbot cornerdesk agents claude codex",
+    "I’m building Cornerdesk, an open-source desktop app where AI agents plan, build and check code. Animal 911 includes a guidance chatbot. Its repeat-report check flags potential spam for review after three submissions from the same user. That threshold is a rule.",
+    "projects",
   ],
   [
     "Skills",
