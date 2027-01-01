@@ -1,5 +1,6 @@
 export const contexts = {
   community: "CommunityOS",
+  cornerdesk: "Cornerdesk",
   rescue: "Animal 911",
   experience: "Xurpas",
   top: "Portfolio",
@@ -18,6 +19,7 @@ export const evidence: Record<string, Partial<Record<Context, string>>> = {
   },
   TypeScript: {
     community: "Defined types across the React client and NestJS API.",
+    cornerdesk: "Wrote the desktop app and its engine in TypeScript.",
     top: "Typed contribution data and the interactive 3D views.",
   },
   "Tailwind CSS": {
@@ -28,6 +30,7 @@ export const evidence: Record<string, Partial<Record<Context, string>>> = {
   },
   "Node.js": {
     community: "Ran the NestJS API on Node.js.",
+    cornerdesk: "Built the local engine that starts and follows each AI agent.",
     top: "Wrote the build-time GitHub activity refresh script.",
   },
   NestJS: { community: "Built API modules and server-side permission checks." },
@@ -70,6 +73,8 @@ export const evidence: Record<string, Partial<Record<Context, string>>> = {
       "Integrated online dues payments and checked webhook signatures.",
   },
   "AI integration": {
+    cornerdesk:
+      "Connected Claude Code, Codex and API-based models so they can plan, build and check code as a team.",
     rescue:
       "Worked on repeat-report detection. The app also includes a pet care chatbot.",
   },
@@ -83,9 +88,13 @@ export const evidence: Record<string, Partial<Record<Context, string>>> = {
   },
   "Test cases": {
     experience:
-      "Wrote test plans and cases for individual features and end-to-end flows.",
+      "Executed 100+ test cases, and wrote test plans for individual features and end-to-end flows.",
   },
-  Git: { top: "Used a separate branch to develop and review this redesign." },
+  Git: {
+    cornerdesk:
+      "Gave each change its own branch and worktree, kept apart until it is approved.",
+    top: "Used a separate branch to develop and review this redesign.",
+  },
   GitHub: {
     top: "Connected GitHub Pages, Actions and public contribution data.",
   },

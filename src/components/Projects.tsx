@@ -35,14 +35,16 @@ export function Projects() {
           <article key={p.id}>
             <a
               className="cover"
-              href={p.demo}
-              aria-label={"Open " + p.name + " demo"}
+              href={p.demo ?? p.href ?? undefined}
+              aria-label={
+                "Open " + p.name + (p.demo ? " demo" : " source code")
+              }
             >
               <img
                 width="1280"
                 height="720"
                 src={p.preview}
-                alt={p.name + " public landing page"}
+                alt={p.previewAlt}
               />
             </a>
             <small>
@@ -79,20 +81,18 @@ export function Projects() {
                 </figure>
                 <strong>Design decision</strong>
                 <p>{p.decision}</p>
-                <strong>
-                  {p.id === "community"
-                    ? "Confirming payments"
-                    : "Handling repeat reports"}
-                </strong>
+                <strong>{p.challengeTitle}</strong>
                 <p>{p.challenge}</p>
                 <strong>Outcome</strong>
                 <p>{p.outcome}</p>
               </div>
             </details>
             <div className="links">
-              <a href={p.demo}>
-                Live demo <ArrowUpRight />
-              </a>
+              {p.demo && (
+                <a href={p.demo}>
+                  Live demo <ArrowUpRight />
+                </a>
+              )}
               {p.href ? (
                 <a href={p.href}>
                   Source code <ArrowUpRight />
