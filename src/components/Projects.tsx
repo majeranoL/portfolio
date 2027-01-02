@@ -35,10 +35,8 @@ export function Projects() {
           <article key={p.id}>
             <a
               className="cover"
-              href={p.demo ?? p.href ?? undefined}
-              aria-label={
-                "Open " + p.name + (p.demo ? " demo" : " source code")
-              }
+              href={p.demo}
+              aria-label={"Open " + p.name + " " + p.demoLabel.toLowerCase()}
             >
               <img
                 width="1280"
@@ -88,11 +86,9 @@ export function Projects() {
               </div>
             </details>
             <div className="links">
-              {p.demo && (
-                <a href={p.demo}>
-                  Live demo <ArrowUpRight />
-                </a>
-              )}
+              <a href={p.demo}>
+                {p.demoLabel} <ArrowUpRight />
+              </a>
               {p.href ? (
                 <a href={p.href}>
                   Source code <ArrowUpRight />

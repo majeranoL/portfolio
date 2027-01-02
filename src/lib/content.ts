@@ -152,13 +152,14 @@ export const projects = [
     stack: ["React", "TypeScript", "NestJS", "PostgreSQL", "PayMongo"],
     href: "https://github.com/majeranoL/CommunityOS",
     demo: "https://community-os-red.vercel.app",
+    demoLabel: "Live demo",
   },
   {
     id: "cornerdesk",
     name: "Cornerdesk",
     preview: cornerdeskPreview,
     previewAlt:
-      "Cornerdesk’s 3D office, with AI agents at their desks around a shared memory",
+      "Cornerdesk landing page, with three AI agents at work in a 3D office",
     role: "Open-source project · In development",
     year: "2026",
     description:
@@ -178,7 +179,8 @@ export const projects = [
     branch: "Each step’s summary goes to the next agent first.",
     stack: ["TypeScript", "Electron", "Node.js", "Claude Code", "Codex"],
     href: "https://github.com/majeranoL/Cornerdesk",
-    demo: null,
+    demo: "https://majeranol.github.io/Cornerdesk/",
+    demoLabel: "Website",
   },
   {
     id: "rescue",
@@ -206,6 +208,7 @@ export const projects = [
     stack: ["Android", "Java", "Firebase", "React", "AI integration"],
     href: null,
     demo: "https://admin-kappa-silk.vercel.app",
+    demoLabel: "Live demo",
   },
 ] as const;
 
